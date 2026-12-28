@@ -13,7 +13,7 @@ Precios orientativos. Sustituye `[PRECIO]` por tus cifras antes de publicar.
 | Formularios y contacto | Formulario + WhatsApp/email | Formularios con CRM o email | Integraciones a medida |
 | Analítica y SEO técnico | Básico | Completo | Completo + auditorías periódicas |
 | Plazo orientativo | 2 semanas | 4-6 semanas | Según alcance |
-| Precio | [PRECIO] | [PRECIO] | Presupuesto |
+| Precio | 499 € | 999 € | Desde 2.999 € |
 | Mantenimiento | Opcional | Incluido 3 meses | Contrato anual |
 
 ## Incluido en todos los paquetes
