@@ -28,7 +28,7 @@ Fuentes consultadas en la búsqueda, todas comerciales y con cifras muy dispersa
 | Paquete | Tu precio | Rango de mercado | Lectura |
 |---|---|---|---|
 | **Starter** (hasta 5 páginas) | 499 € | 500 – 2.000 € (web sencilla) | **Por debajo del rango.** Está en el límite inferior. Atrae, pero corre el riesgo de parecer una plantilla barata. |
-| **Business** (hasta 12 páginas) | 999 € | 1.500 – 4.000 € (corporativa personalizada) | **Por debajo del rango.** Es el paquete con mayor desajuste. Con diseño a medida y tres meses de mantenimiento incluidos, el precio deja poco margen. |
+| **Business** (hasta 12 páginas) | 1.490 € (propuesta inicial 999 €) | 1.500 – 4.000 € (corporativa personalizada) | **Por debajo del rango.** Es el paquete con mayor desajuste. Con diseño a medida y tres meses de mantenimiento incluidos, el precio deja poco margen. |
 | **Enterprise** (desde) | 2.999 € | 2.000 – 5.000 € (completa) o desde 5.000 € (a medida) | **Dentro del rango.** Competitivo para un proyecto con integraciones, aunque es el punto de entrada, no el precio final. |
 
 ## Conclusiones
