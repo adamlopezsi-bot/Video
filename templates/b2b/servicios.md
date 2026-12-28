@@ -1,6 +1,6 @@
 # Catálogo de servicios B2B
 
-Precios orientativos para AIR Management. Sustituye los marcadores restantes antes de publicar.
+Precios orientativos para Web on Air Management. By AA. Sustituye los marcadores restantes antes de publicar.
 
 ## Paquetes
 
