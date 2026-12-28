@@ -1,6 +1,6 @@
 # Catálogo de servicios B2B
 
-Precios orientativos. Sustituye `[PRECIO]` por tus cifras antes de publicar.
+Precios orientativos para AIR Management. Sustituye los marcadores restantes antes de publicar.
 
 ## Paquetes
 
