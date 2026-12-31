@@ -41,13 +41,15 @@ Jarvis es el asistente personal del usuario. Le habla de cualquier tema: trabajo
 **Pendientes de Jarvis (esperan visto bueno del usuario):**
 - Revisar el vídeo del canal con vidIQ (título, descripción, etiquetas).
 - Traducir "Enviar" el botón "Submit" del formulario, si el usuario lo aprueba.
+- Fotos de los tres productos (ahora son recuadros grises). *Usuario aporta imágenes o decide qué usar.*
+- Centrar el texto "¿Hablamos?..." bajo "Pide tu propuesta", si el usuario lo aprueba.
 
 ## Estado a fecha de hoy
 
 ### Hecho
 - Portada publicada en Horizon: cabecera, servicios, precios (Starter 499 €, Business 1.490 €, Enterprise desde 2.999 €), proceso, formulario de contacto y "Quiénes somos".
 - Tienda traducida a inglés, armenio, chino tradicional, chino simplificado, ruso y árabe. Textos del menú, formulario y portada incluidos.
-- Productos creados en Shopify (Starter 499 €, Business 1.490 €, Enterprise desde 2.999 €), en la colección "Servicios". Nombres, descripciones y colección traducidos a los seis idiomas.
+- Productos creados en Shopify (Starter 499 €, Business 1.490 €, Enterprise desde 2.999 €), en la colección "Servicios". Nombres, descripciones y colección traducidos a los seis idiomas. Publicados en el canal Tienda online: el catálogo ya los muestra.
 - Plan Basic activo en Shopify, moneda EUR, zona horaria Europe/Madrid.
 - Banner de YouTube preparado (`banner-airweb-youtube-2560x1440.png`).
 - Descripción del canal preparada (`templates/redes/youtube.md`).
