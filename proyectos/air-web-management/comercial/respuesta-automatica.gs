@@ -2,7 +2,7 @@
  * Respuesta automática a mensajes del formulario de la web, con el dossier adjunto.
  *
  * NO está activado. Antes de activarlo:
- * 1. Sube dossier-servicios.docx a Google Drive y copia su ID en DOSSIER_FILE_ID.
+ * 1. Sube dossier-oficial.pdf a Google Drive y copia su ID en DOSSIER_FILE_ID.
  * 2. En Gmail, crea un filtro para los mensajes del formulario de Shopify y
  *    aplícales la etiqueta "Formulario web".
  * 3. Prueba con un correo tuyo antes de activar el disparador.
