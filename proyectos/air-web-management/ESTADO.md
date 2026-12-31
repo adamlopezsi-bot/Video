@@ -42,7 +42,6 @@ Jarvis es el asistente personal del usuario. Le habla de cualquier tema: trabajo
 - Revisar el vídeo del canal con vidIQ (título, descripción, etiquetas).
 - Traducir "Enviar" el botón "Submit" del formulario, si el usuario lo aprueba.
 - Fotos de los tres productos (ahora son recuadros grises). *Usuario aporta imágenes o decide qué usar.*
-- Centrar el texto "¿Hablamos?..." bajo "Pide tu propuesta", si el usuario lo aprueba.
 
 ## Estado a fecha de hoy
 
