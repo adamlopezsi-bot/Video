@@ -11,7 +11,7 @@
  *
  * Cada mensaje del formulario recibe la respuesta una sola vez: el hilo se marca con la etiqueta "Dossier enviado".
  */
-const DOSSIER_FILE_ID = 'PON_AQUI_EL_ID_DEL_DOSSIER';
+const DOSSIER_FILE_ID = '1KceYl1GTr1WTJ88WLKaTBC1NMXxp9kdP'; // dossier oficial en Drive (adalycorporations@gmail.com)
 const TEST_EMAIL = ''; // p. ej. 'adamlopezsi@gmail.com' para probar
 const LABEL_SENT = 'Dossier enviado';
 const SEARCH = 'subject:"Nuevo mensaje de cliente" -label:"Dossier enviado" newer_than:2d';
