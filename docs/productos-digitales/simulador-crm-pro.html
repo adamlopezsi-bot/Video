@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulador CRM Pro – Air Web Management</title>
+<style>
+  body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: #0f172a; color: #f8fafc; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 32px 20px; }
+  h1 { font-size: clamp(1.5rem, 3vw, 2rem); margin: 0 0 8px; }
+  .intro { color: #cbd5e1; margin-bottom: 24px; max-width: 700px; }
+  .grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 24px; align-items: start; }
+  .panel { background: #1e293b; border-radius: 14px; padding: 22px; }
+  .field { display: grid; grid-template-columns: 1fr 110px; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid #334155; font-size: .92rem; }
+  .field span small { display: block; color: #94a3b8; font-size: .78rem; }
+  input { width: 100%; padding: 7px 9px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #f8fafc; text-align: right; font: inherit; box-sizing: border-box; }
+  .kpis { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 16px; }
+  .kpi { background: #0f172a; border-radius: 12px; padding: 14px; }
+  .kpi span { display: block; font-size: .78rem; color: #94a3b8; }
+  .kpi strong { font-size: 1.3rem; }
+  table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+  th, td { padding: 8px 6px; border-bottom: 1px solid #334155; text-align: right; }
+  th:first-child, td:first-child { text-align: left; }
+  .note { margin-top: 14px; font-size: .8rem; color: #94a3b8; }
+  .table-wrap { overflow-x: auto; }
+  @media (max-width: 800px) { .grid { grid-template-columns: 1fr; } .field { grid-template-columns: 1fr; } input { text-align: left; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Simulador CRM Pro</h1>
+  <p class="intro">Doce factores: adopción progresiva, recompra, abandono de clientes, coste de herramientas, horas de tu equipo, inversión inicial y horizonte. Escenarios conservador, medio y optimista con pesos 25/50/25. Orientativo: no garantiza resultados.</p>
+  <div class="grid">
+    <div class="panel">
+      <div class="field"><span>Contactos al mes</span><input type="number" min="0" value="120" data-p="contacts"></div>
+      <div class="field"><span>Tasa de cierre actual (%)</span><input type="number" min="0" max="100" value="15" data-p="close"></div>
+      <div class="field"><span>Ticket medio (€)</span><input type="number" min="0" value="400" data-p="ticket"></div>
+      <div class="field"><span>Margen bruto (%)</span><input type="number" min="0" max="100" value="45" data-p="margin"></div>
+      <div class="field"><span>Compras repetidas al año por cliente</span><input type="number" min="0" step="0.1" value="1.5" data-p="repeat"></div>
+      <div class="field"><span>Abandono mensual de clientes (%)</span><input type="number" min="0" max="100" value="3" data-p="churn"></div>
+      <div class="field"><span>Horas semanales en tareas manuales</span><input type="number" min="0" value="6" data-p="hours"></div>
+      <div class="field"><span>Coste por hora de tu equipo (€)</span><input type="number" min="0" value="22" data-p="rate"></div>
+      <div class="field"><span>Coste mensual de herramientas (€)</span><input type="number" min="0" value="60" data-p="tools"></div>
+      <div class="field"><span>Inversión inicial (€)</span><input type="number" min="0" value="1490" data-p="setup"></div>
+      <div class="field"><span>Meses hasta adopción plena</span><input type="number" min="0" value="3" data-p="ramp"></div>
+      <div class="field"><span>Horizonte (meses)</span><input type="number" min="1" max="36" value="12" data-p="horizon"></div>
+    </div>
+    <div class="panel">
+      <div class="kpis">
+        <div class="kpi"><span>Retorno por € invertido (media ponderada)</span><strong data-o="eur">–</strong></div>
+        <div class="kpi"><span>Beneficio neto acumulado</span><strong data-o="net">–</strong></div>
+        <div class="kpi"><span>Mes de recuperación (escenario medio)</span><strong data-o="payback">–</strong></div>
+        <div class="kpi"><span>Clientes activos al final</span><strong data-o="active">–</strong></div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Escenario</th><th>Peso</th><th>Mejora cierre</th><th>€ / € invertido</th><th>Beneficio neto</th></tr></thead>
+          <tbody data-o="tbody"></tbody>
+        </table>
+      </div>
+      <p class="note">Cada escenario multiplica la mejora de cierre (×0,5 / ×1 / ×1,5) y las horas recuperadas. Mejora de cierre base: 10 % sobre los contactos que cierras hoy.</p>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var eur = new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
+  var eur2 = new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR', minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  var n1 = new Intl.NumberFormat('es-ES', { maximumFractionDigits: 1 });
+  var P = function (k) { var v = parseFloat(document.querySelector('[data-p="' + k + '"]').value); return isNaN(v) || v < 0 ? 0 : v; };
+  var o = function (k) { return document.querySelector('[data-o="' + k + '"]'); };
+  var SCEN = [{ n: 'Conservador', m: 0.5, w: 25 }, { n: 'Medio', m: 1, w: 50 }, { n: 'Optimista', m: 1.5, w: 25 }];
+  var WEEKS = 4.33;
+
+  function run(s, p) {
+    var base = p.contacts * (p.close / 100);
+    var uplift = base * 0.10 * s.m;
+    var hoursSaved = p.hours * WEEKS * 0.5 * s.m;
+    var cum = -p.setup, firstPay = null, clients = 0;
+    for (var m = 1; m <= p.horizon; m++) {
+      var ramp = p.ramp > 0 ? Math.min(1, m / p.ramp) : 1;
+      clients = clients * (1 - p.churn / 100) + uplift * ramp;
+      var grossSales = clients * p.ticket * (p.repeat / 12) * p.margin / 100 + uplift * ramp * p.ticket * p.margin / 100;
+      var timeValue = hoursSaved * ramp * p.rate;
+      cum += grossSales + timeValue - p.tools;
+      if (firstPay === null && cum >= 0) firstPay = m;
+    }
+    var gross = cum + p.setup;
+    return { eur: p.setup > 0 ? gross / p.setup : 0, net: cum, payback: firstPay, active: clients };
+  }
+
+  function render() {
+    var p = { contacts: P('contacts'), close: P('close'), ticket: P('ticket'), margin: P('margin'), repeat: P('repeat'),
+      churn: P('churn'), hours: P('hours'), rate: P('rate'), tools: P('tools'), setup: P('setup'), ramp: P('ramp'),
+      horizon: Math.max(1, Math.min(36, Math.round(P('horizon')))) };
+    var tbody = o('tbody'); tbody.innerHTML = '';
+    var wSum = 0, wEur = 0, wNet = 0, wAct = 0, mid = null;
+    SCEN.forEach(function (s) { wSum += s.w; });
+    SCEN.forEach(function (s) {
+      var r = run(s, p), pw = s.w / wSum;
+      wEur += pw * r.eur; wNet += pw * r.net; wAct += pw * r.active;
+      if (s.n === 'Medio') mid = r;
+      var tr = document.createElement('tr');
+      [s.n, Math.round(pw * 100) + ' %', n1.format(s.m * 10) + ' %', eur2.format(r.eur), eur.format(r.net)].forEach(function (c) {
+        var td = document.createElement('td'); td.textContent = c; tr.appendChild(td);
+      });
+      tbody.appendChild(tr);
+    });
+    o('eur').textContent = eur2.format(wEur);
+    o('net').textContent = eur.format(wNet);
+    o('payback').textContent = mid.payback === null ? 'No se recupera' : 'Mes ' + mid.payback;
+    o('active').textContent = n1.format(wAct);
+  }
+  document.querySelectorAll('input').forEach(function (i) { i.addEventListener('input', render); });
+  render();
+})();
+</script>
+</body>
+</html>
