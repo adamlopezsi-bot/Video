@@ -82,7 +82,13 @@
       <div class="block">
         <h3>Costes e inversión</h3>
         <div class="field"><label for="tools">Herramientas al mes (€)<small>Licencias y software que pagas cada mes</small></label><input id="tools" type="number" min="0" step="5" value="60"></div>
-        <div class="field"><label for="setup">Inversión inicial (€)<small>Implantación, configuración y formación</small></label><input id="setup" type="number" min="0" step="50" value="1490"></div>
+        <div class="field"><label for="pack">Paquete que te propongo<small>Cambia la inversión inicial al precio del servicio</small></label>
+          <select id="pack" style="width:100%;padding:7px 9px;border-radius:8px;border:1px solid #475569;background:var(--bg);color:var(--text);font:inherit">
+            <option value="starter">Starter · 499 €</option>
+            <option value="business" selected>Business · 1.490 €</option>
+            <option value="enterprise">Enterprise · desde 2.999 €</option>
+          </select></div>
+        <div class="field"><label for="setup">Inversión inicial (€)<small>Precio del paquete; puedes ajustarlo</small></label><input id="setup" type="number" min="0" step="50" value="1490"></div>
         <div class="field"><label for="ramp">Meses hasta adopción plena<small>0 = efecto inmediato</small></label><input id="ramp" type="number" min="0" max="36" step="1" value="3"></div>
         <div class="field"><label for="horizon">Horizonte del cálculo (meses)<small>Entre 1 y 36</small></label><input id="horizon" type="number" min="1" max="36" step="1" value="12"></div>
       </div>
@@ -139,14 +145,15 @@
   </section>
 
   <section class="panel cta" style="margin-top:20px" aria-labelledby="siguiente">
-    <h2 id="siguiente">Qué hacer con este resultado</h2>
-    <p style="color:#cbd5e1;margin:0 0 10px">Este simulador te enseña cuánto depende el resultado de cada supuesto. La versión completa te ayuda a decidir con cifras, no con intuiciones: con tus datos reales, ajustas cada escenario, ves cuándo se recupera la inversión y compruebas si el CRM compensa antes de comprarlo.</p>
-    <ul style="color:#cbd5e1;margin:0 0 14px;padding-left:20px;font-size:.92rem">
-      <li>Escenarios conservador, medio y optimista, con pesos editables.</li>
-      <li>Todos los supuestos visibles: nada oculto en el cálculo.</li>
-      <li>Balance mes a mes y mes de recuperación.</li>
+    <h2 id="siguiente">¿Te sale a cuenta el paquete?</h2>
+    <p id="ctaText" style="color:#cbd5e1;margin:0 0 12px;font-size:.98rem"></p>
+    <ul style="color:#cbd5e1;margin:0 0 16px;padding-left:20px;font-size:.92rem">
+      <li>Tu web capta los contactos; el CRM los organiza y los convierte en ventas.</li>
+      <li>El punto de equilibrio te dice cuántos clientes nuevos al mes necesitas para pagar el paquete en el horizonte elegido.</li>
+      <li>Si el escenario conservador no lo cubre, revisa tu tasa de cierre o tus contactos antes de invertir.</li>
     </ul>
-    <p style="color:var(--muted);font-size:.82rem;margin:0">Los resultados dependen de tus datos y de los supuestos que elijas. Si los supuestos son optimistas, el resultado también lo será: revisa siempre el escenario conservador antes de decidir.</p>
+    <a id="ctaBtn" href="/products/business" style="display:inline-block;background:#2563eb;color:#fff;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:600">Pedir propuesta del paquete</a>
+    <p style="color:var(--muted);font-size:.82rem;margin:12px 0 0">Los resultados dependen de tus datos y de los supuestos que elijas. Si los supuestos son optimistas, el resultado también lo será.</p>
   </section>
 
   <p class="legal">Estimación orientativa a partir de los supuestos que indicas. No garantiza resultados. Los valores por defecto son un ejemplo, no una promesa de rendimiento.</p>
@@ -258,6 +265,43 @@
     svg.innerHTML = out;
   }
 
+  var PACKS = {
+    starter: { name: 'Starter', price: 499, href: '/products/starter' },
+    business: { name: 'Business', price: 1490, href: '/products/business' },
+    enterprise: { name: 'Enterprise', price: 2999, href: '/products/enterprise' }
+  };
+
+  // Punto de equilibrio: clientes nuevos al mes necesarios para que el escenario medio
+  // recupere la inversión en el horizonte. El beneficio es lineal en los clientes nuevos,
+  // así que se calcula con dos ejecuciones: sin clientes nuevos y con los del escenario.
+  function renderCta(p, sc, runs) {
+    var mid = sc[1], rMid = runs[1];
+    var H = p.horizon;
+    var rZero = run(mid, Object.assign({}, p, { uplift: 0 }));
+    var sumZero = rZero.net + p.setup;      // beneficio bruto acumulado sin clientes nuevos
+    var sumCur = rMid.net + p.setup;        // beneficio bruto acumulado con los clientes del escenario
+    var perClient = rMid.newTotal > 0 ? (sumCur - sumZero) / rMid.newTotal : 0;
+    var pack = PACKS[$('pack').value] || PACKS.business;
+    var text, needed = null;
+
+    if (p.setup <= 0) {
+      text = 'Introduce una inversión mayor que 0 para calcular el punto de equilibrio.';
+    } else if (sumZero >= p.setup) {
+      text = 'Con estos supuestos, ' + pack.name + ' se recupera en el horizonte aunque no captes clientes nuevos: el ahorro de tiempo por sí solo cubre la inversión. Revisa que las horas y el coste por hora sean realistas.';
+    } else if (perClient <= 0) {
+      text = 'Con estos supuestos, ' + pack.name + ' no se recupera en ' + H + ' meses. Revisa la tasa de cierre, los contactos o el plazo.';
+    } else {
+      needed = (p.setup - sumZero) / perClient / H;   // clientes nuevos al mes
+      var current = rMid.newTotal / H;
+      text = 'Para recuperar ' + pack.name + ' (' + eur0.format(p.setup) + ') en ' + H + ' meses necesitas de media ' +
+        num1.format(Math.ceil(needed * 10) / 10) + ' clientes nuevos al mes. Tu escenario medio estima ' + num1.format(current) + '. ' +
+        (current >= needed ? 'Con estos supuestos, sí te sale a cuenta.' : 'Con estos supuestos, todavía no llegas: revisa tus contactos o tu tasa de cierre.');
+    }
+    $('ctaText').textContent = text;
+    $('ctaBtn').setAttribute('href', pack.href);
+    $('ctaBtn').textContent = 'Pedir propuesta de ' + pack.name;
+  }
+
   function render() {
     var d = read(), p = d.p, sc = d.scen;
     var sumW = sc.reduce(function (a, s) { return a + s.w; }, 0);
@@ -303,11 +347,17 @@
     $('kPayback').textContent = mid.payback === null ? 'No se recupera' : 'Mes ' + mid.payback;
     $('kNew').textContent = num1.format(wNew);
     drawChart(runs, p.horizon);
+    renderCta(p, sc, runs);
   }
 
   document.querySelectorAll('input').forEach(function (i) {
     i.addEventListener('input', render);
     i.addEventListener('change', render);
+  });
+  $('pack').addEventListener('change', function () {
+    var pk = PACKS[this.value];
+    if (pk) $('setup').value = pk.price;
+    render();
   });
   render();
 })();
