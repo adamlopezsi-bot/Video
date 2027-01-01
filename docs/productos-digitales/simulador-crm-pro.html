@@ -24,6 +24,7 @@
   input[type=number] { text-align: right; }
   input:focus, select:focus, button:focus { outline: 2px solid var(--accent); outline-offset: 2px; }
   .btn { display: block; width: 100%; margin-top: 18px; background: var(--accent); color: #fff; border: 0; padding: 14px 22px; border-radius: 999px; font: inherit; font-weight: 700; font-size: 1rem; cursor: pointer; text-align: center; text-decoration: none; }
+  .btn.alt { background: #334155; font-size: .92rem; padding: 10px 18px; width: auto; display: inline-block; margin-top: 12px; }
   .kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
   .kpi { background: var(--bg); border-radius: 12px; padding: 14px; }
   .kpi span { display: block; font-size: .78rem; color: var(--muted); margin-bottom: 4px; }
@@ -32,6 +33,11 @@
   .chart-title { font-size: .92rem; margin: 18px 0 4px; }
   .chart-note { color: var(--muted); font-size: .8rem; margin: 0 0 8px; }
   svg.chart { width: 100%; height: auto; display: block; background: var(--bg); border-radius: 12px; }
+  .toggle { display: flex; align-items: center; gap: 8px; margin-top: 12px; font-size: .9rem; color: #cbd5e1; }
+  .table-wrap { overflow-x: auto; margin-top: 12px; }
+  table { width: 100%; border-collapse: collapse; font-size: .84rem; }
+  th, td { padding: 7px 6px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+  th { color: var(--muted); font-weight: 600; font-size: .74rem; text-transform: uppercase; letter-spacing: .04em; }
   .cta { margin-top: 20px; }
   .cta p { color: #cbd5e1; margin: 0 0 12px; }
   .cta ul { color: #cbd5e1; margin: 0 0 16px; padding-left: 20px; font-size: .92rem; }
@@ -50,7 +56,7 @@
 <main class="wrap">
   <p class="eyebrow">Air Web Management</p>
   <h1>Simulador CRM Pro</h1>
-  <p class="intro">Introduce tus datos y pulsa <strong>Calcular</strong>. Verás cuánto puede devolverte un CRM y cuántos clientes nuevos necesitas al mes para pagar la inversión. Todos los supuestos están a la vista y puedes cambiarlos.</p>
+  <p class="intro">Introduce tus datos y pulsa <strong>Calcular</strong>. Verás cuánto puede devolverte un CRM y cuántos clientes nuevos necesitas al mes para pagar la inversión. Los valores de partida son los de una pyme típica: cámbialos por los tuyos. Todos los supuestos están a la vista.</p>
 
   <div class="grid">
     <section class="panel" aria-labelledby="datos">
@@ -58,20 +64,20 @@
 
       <div class="block">
         <h3>Ventas actuales</h3>
-        <div class="field"><label for="contacts">Contactos nuevos al mes<small>Personas que llegan a tu equipo cada mes</small></label><input id="contacts" type="number" min="0" step="1" value="120"></div>
-        <div class="field"><label for="close">Tasa de cierre actual (%)<small>De cada 100 contactos, cuántos compran</small></label><input id="close" type="number" min="0" max="100" step="0.5" value="15"></div>
-        <div class="field"><label for="ticket">Ticket medio (€)<small>Importe medio de cada venta</small></label><input id="ticket" type="number" min="0" step="10" value="400"></div>
-        <div class="field"><label for="margin">Margen bruto (%)<small>Lo que te queda de cada venta tras costes directos</small></label><input id="margin" type="number" min="0" max="100" step="1" value="45"></div>
-        <div class="field"><label for="repeat">Compras repetidas al año por cliente<small>Clientes que ya compraron y vuelven</small></label><input id="repeat" type="number" min="0" step="0.1" value="1.5"></div>
+        <div class="field"><label for="contacts">Contactos nuevos al mes<small>Personas que llegan a tu equipo cada mes</small></label><input id="contacts" type="number" min="0" step="1" value="60"></div>
+        <div class="field"><label for="close">Tasa de cierre actual (%)<small>De cada 100 contactos, cuántos compran</small></label><input id="close" type="number" min="0" max="100" step="0.5" value="20"></div>
+        <div class="field"><label for="ticket">Ticket medio (€)<small>Importe medio de cada venta</small></label><input id="ticket" type="number" min="0" step="10" value="350"></div>
+        <div class="field"><label for="margin">Margen bruto (%)<small>Lo que te queda de cada venta tras costes directos</small></label><input id="margin" type="number" min="0" max="100" step="1" value="40"></div>
+        <div class="field"><label for="repeat">Compras repetidas al año por cliente<small>Clientes que ya compraron y vuelven</small></label><input id="repeat" type="number" min="0" step="0.1" value="1"></div>
         <div class="field"><label for="churn">Clientes que se pierden al mes (%)<small>Sobre la base de clientes activos</small></label><input id="churn" type="number" min="0" max="100" step="0.5" value="3"></div>
       </div>
 
       <div class="block">
         <h3>Efecto del CRM</h3>
         <div class="field"><label for="uplift">Mejora del cierre con el CRM (%)<small>Aumento relativo de tu tasa de cierre</small></label><input id="uplift" type="number" min="0" max="500" step="1" value="10"></div>
-        <div class="field"><label for="hours">Horas semanales en tareas manuales<small>Seguimiento, copia de datos, recordatorios</small></label><input id="hours" type="number" min="0" max="168" step="1" value="6"></div>
-        <div class="field"><label for="saved">Horas que el CRM elimina (%)<small>Parte de esas horas que desaparece</small></label><input id="saved" type="number" min="0" max="100" step="5" value="50"></div>
-        <div class="field"><label for="rate">Coste por hora de tu equipo (€)<small>Coste real, con cargas sociales</small></label><input id="rate" type="number" min="0" step="1" value="22"></div>
+        <div class="field"><label for="hours">Horas semanales en tareas manuales<small>Seguimiento, copia de datos, recordatorios</small></label><input id="hours" type="number" min="0" max="168" step="1" value="4"></div>
+        <div class="field"><label for="saved">Horas que el CRM elimina (%)<small>Parte de esas horas que desaparece</small></label><input id="saved" type="number" min="0" max="100" step="5" value="30"></div>
+        <div class="field"><label for="rate">Coste por hora de tu equipo (€)<small>Coste real, con cargas sociales</small></label><input id="rate" type="number" min="0" step="1" value="20"></div>
       </div>
 
       <div class="block">
@@ -104,6 +110,16 @@
       <p class="chart-title">Balance acumulado mes a mes</p>
       <p class="chart-note">Cuando la línea cruza el cero, la inversión está recuperada.</p>
       <svg id="chart" class="chart" viewBox="0 0 600 260" role="img" aria-label="Balance acumulado mes a mes"></svg>
+
+      <button id="dl" class="btn alt" type="button">Descargar resumen (.txt)</button>
+
+      <label class="toggle"><input id="adv" type="checkbox"> Ver detalle mes a mes</label>
+      <div id="detail" class="table-wrap" hidden>
+        <table>
+          <thead><tr><th>Mes</th><th>Clientes nuevos</th><th>Balance del mes</th><th>Balance acumulado</th></tr></thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
 
       <div class="cta">
         <h2 id="siguiente">¿Te sale a cuenta el paquete?</h2>
@@ -146,6 +162,7 @@
     business: { name: 'Business', price: 1490, href: STORE + '/products/business' },
     enterprise: { name: 'Enterprise', price: 2999, href: STORE + '/products/enterprise' }
   };
+  var last = null;
 
   function val(id, min, max, def) {
     var v = parseFloat($(id).value);
@@ -172,12 +189,12 @@
     };
   }
 
-  // Simula el horizonte y devuelve balance mensual acumulado y totales.
+  // Simula el horizonte: balance mensual, clientes y totales.
   function simulate(p) {
-    var newPerMonth = p.contacts * p.close * p.uplift;   // clientes nuevos gracias al CRM (a plena adopción)
-    var timeValueFull = p.hours * WEEKS * p.saved * p.rate; // valor mensual del tiempo ahorrado
+    var newPerMonth = p.contacts * p.close * p.uplift;
+    var timeValueFull = p.hours * WEEKS * p.saved * p.rate;
     var active = 0, newTotal = 0, sumNet = 0, cum = -p.setup, payback = null;
-    var path = [-p.setup];
+    var path = [-p.setup], rows = [];
     for (var m = 1; m <= p.horizon; m++) {
       var ramp = p.ramp > 0 ? Math.min(1, m / p.ramp) : 1;
       active = active * (1 - p.churn);
@@ -189,9 +206,10 @@
       sumNet += net;
       cum += net;
       path.push(cum);
+      rows.push({ m: m, newC: newC, net: net, cum: cum });
       if (payback === null && cum >= 0) payback = m;
     }
-    return { cum: cum, sumNet: sumNet, payback: payback, newTotal: newTotal, path: path };
+    return { cum: cum, sumNet: sumNet, payback: payback, newTotal: newTotal, path: path, rows: rows };
   }
 
   function drawChart(path, H) {
@@ -215,21 +233,28 @@
     }
     var pts = path.map(function (v, m) { return x(m).toFixed(1) + ',' + y(v).toFixed(1); }).join(' ');
     out += '<polyline points="' + pts + '" fill="none" stroke="#3b82f6" stroke-width="3" stroke-linejoin="round"/>';
-    var last = path.length - 1;
-    out += '<circle cx="' + x(last).toFixed(1) + '" cy="' + y(path[last]).toFixed(1) + '" r="4.5" fill="#3b82f6"/>';
+    var lastI = path.length - 1;
+    out += '<circle cx="' + x(lastI).toFixed(1) + '" cy="' + y(path[lastI]).toFixed(1) + '" r="4.5" fill="#3b82f6"/>';
     svg.innerHTML = out;
+  }
+
+  function renderTable(rows) {
+    var tb = $('tbody');
+    tb.innerHTML = '';
+    rows.forEach(function (r) {
+      var tr = document.createElement('tr');
+      [String(r.m), num1.format(r.newC), eur0.format(r.net), eur0.format(r.cum)].forEach(function (c) {
+        var td = document.createElement('td'); td.textContent = c; tr.appendChild(td);
+      });
+      tb.appendChild(tr);
+    });
   }
 
   function render() {
     var p = read();
-    var warn = $('warn');
-    warn.classList.remove('show');
-    warn.textContent = '';
-
     var r = simulate(p);
-    var zero = simulate(Object.assign({}, p, { uplift: 0 }));   // sin clientes nuevos
-    var sumZero = zero.sumNet;
-    var sumCur = r.sumNet;
+    var zero = simulate(Object.assign({}, p, { uplift: 0 }));
+    var sumZero = zero.sumNet, sumCur = r.sumNet;
     var perClient = r.newTotal > 0 ? (sumCur - sumZero) / r.newTotal : 0;
     var pack = PACKS[$('pack').value] || PACKS.business;
     var H = p.horizon, text;
@@ -256,18 +281,53 @@
     $('ctaBtn').setAttribute('href', pack.href);
     $('ctaBtn').textContent = 'Pedir propuesta de ' + pack.name;
     drawChart(r.path, H);
+    renderTable(r.rows);
+    last = { p: p, r: r, text: text, pack: pack };
+  }
+
+  function summaryText() {
+    if (!last) return '';
+    var p = last.p, r = last.r;
+    var lines = [
+      'Resumen del simulador CRM Pro – Air Web Management',
+      '',
+      'Datos: ' + p.contacts + ' contactos al mes, ' + p.close * 100 + ' % de cierre, ticket de ' + eur0.format(p.ticket) + ', margen del ' + p.margin * 100 + ' %.',
+      'Inversión inicial: ' + eur0.format(p.setup) + ' (' + last.pack.name + ') en ' + p.horizon + ' meses.',
+      '',
+      'Retorno por cada 1 € invertido: ' + (p.setup > 0 ? eur2.format(r.sumNet / p.setup) : '—'),
+      'Beneficio neto tras la inversión: ' + eur0.format(r.cum),
+      'Mes de recuperación: ' + (r.payback === null ? 'no se recupera' : 'mes ' + r.payback),
+      '',
+      last.text,
+      '',
+      'Estimación orientativa a partir de los supuestos indicados. No garantiza resultados.'
+    ];
+    return lines.join('\n');
   }
 
   $('calc').addEventListener('click', function () {
     render();
     $('resultados').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
+  $('dl').addEventListener('click', function () {
+    render();
+    var blob = new Blob([summaryText()], { type: 'text/plain;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'resumen-crm-pro.txt';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 0);
+  });
+  $('adv').addEventListener('change', function () {
+    $('detail').hidden = !this.checked;
+  });
   $('pack').addEventListener('change', function () {
     var pk = PACKS[this.value];
     if (pk) $('setup').value = pk.price;
     render();
   });
-  document.querySelectorAll('input').forEach(function (i) {
+  document.querySelectorAll('input[type=number]').forEach(function (i) {
     i.addEventListener('change', render);
   });
   render();
