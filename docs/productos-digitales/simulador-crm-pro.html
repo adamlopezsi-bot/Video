@@ -111,7 +111,13 @@
       <p class="chart-note">Cuando la línea cruza el cero, la inversión está recuperada.</p>
       <svg id="chart" class="chart" viewBox="0 0 600 260" role="img" aria-label="Balance acumulado mes a mes"></svg>
 
-      <button id="dl" class="btn alt" type="button">Descargar resumen (.txt)</button>
+      <button id="dl" class="btn alt" type="button">Generar resumen</button>
+      <div id="sumBox" hidden style="margin-top:12px">
+        <p class="small" style="margin:0 0 6px">Copia este texto y pégalo en un correo o un documento. Si tu navegador permite la descarga, también se guarda como .txt.</p>
+        <textarea id="sumText" readonly rows="10" style="width:100%;background:var(--bg);color:var(--text);border:1px solid #475569;border-radius:8px;padding:10px;font:inherit;font-size:.85rem"></textarea>
+        <button id="copy" class="btn alt" type="button">Copiar al portapapeles</button>
+        <span id="copyMsg" class="small" style="margin-left:10px"></span>
+      </div>
 
       <label class="toggle"><input id="adv" type="checkbox"> Ver detalle mes a mes</label>
       <div id="detail" class="table-wrap" hidden>
@@ -311,13 +317,35 @@
   });
   $('dl').addEventListener('click', function () {
     render();
-    var blob = new Blob([summaryText()], { type: 'text/plain;charset=utf-8' });
-    var a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = 'resumen-crm-pro.txt';
-    document.body.appendChild(a);
-    a.click();
-    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 0);
+    var text = summaryText();
+    $('sumText').value = text;
+    $('sumBox').hidden = false;
+    $('copyMsg').textContent = '';
+    try {
+      var blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'resumen-crm-pro.txt';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 0);
+    } catch (e) { /* si la descarga está bloqueada, queda el texto en pantalla */ }
+  });
+  $('copy').addEventListener('click', function () {
+    var ta = $('sumText');
+    ta.select();
+    var done = false;
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(ta.value).then(function () {
+        $('copyMsg').textContent = 'Copiado.';
+      }, function () { fallbackCopy(); });
+    } else {
+      fallbackCopy();
+    }
+    function fallbackCopy() {
+      try { done = document.execCommand('copy'); } catch (e) { done = false; }
+      $('copyMsg').textContent = done ? 'Copiado.' : 'Selecciona el texto y pulsa Ctrl+C (o Cmd+C).';
+    }
   });
   $('adv').addEventListener('change', function () {
     $('detail').hidden = !this.checked;
