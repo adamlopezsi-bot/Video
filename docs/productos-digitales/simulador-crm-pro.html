@@ -111,13 +111,11 @@
       <p class="chart-note">Cuando la línea cruza el cero, la inversión está recuperada.</p>
       <svg id="chart" class="chart" viewBox="0 0 600 260" role="img" aria-label="Balance acumulado mes a mes"></svg>
 
-      <button id="dl" class="btn alt" type="button">Generar resumen</button>
-      <div id="sumBox" hidden style="margin-top:12px">
-        <p class="small" style="margin:0 0 6px">Copia este texto y pégalo en un correo o un documento. Si tu navegador permite la descarga, también se guarda como .txt.</p>
-        <textarea id="sumText" readonly rows="10" style="width:100%;background:var(--bg);color:var(--text);border:1px solid #475569;border-radius:8px;padding:10px;font:inherit;font-size:.85rem"></textarea>
-        <button id="copy" class="btn alt" type="button">Copiar al portapapeles</button>
-        <span id="copyMsg" class="small" style="margin-left:10px"></span>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+        <button id="dlHtml" class="btn alt" type="button">Descargar informe (.html)</button>
+        <button id="dlPdf" class="btn alt" type="button">Guardar como PDF</button>
       </div>
+      <p id="dlMsg" class="small" style="margin:8px 0 0;min-height:1em"></p>
 
       <label class="toggle"><input id="adv" type="checkbox"> Ver detalle mes a mes</label>
       <div id="detail" class="table-wrap" hidden>
@@ -218,9 +216,9 @@
     return { cum: cum, sumNet: sumNet, payback: payback, newTotal: newTotal, path: path, rows: rows };
   }
 
-  function drawChart(path, H) {
-    var svg = $('chart');
+  function chartSvg(path, H, light) {
     var W = 600, Hh = 260, L = 70, R = 16, T = 16, B = 32;
+    var gridC = light ? '#e2e8f0' : '#334155', txtC = light ? '#475569' : '#94a3b8', zeroC = light ? '#0f172a' : '#e2e8f0';
     var min = Math.min.apply(null, path.concat([0])), max = Math.max.apply(null, path.concat([0]));
     if (max === min) max = min + 1;
     var pad = (max - min) * 0.08; min -= pad; max += pad;
@@ -229,19 +227,23 @@
     var out = '';
     for (var i = 0; i <= 4; i++) {
       var v = min + (max - min) * i / 4, yy = y(v);
-      out += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + yy + '" y2="' + yy + '" stroke="#334155" stroke-width="1"/>';
-      out += '<text x="' + (L - 8) + '" y="' + (yy + 4) + '" fill="#94a3b8" font-size="11" text-anchor="end">' + eur0.format(v) + '</text>';
+      out += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + yy + '" y2="' + yy + '" stroke="' + gridC + '" stroke-width="1"/>';
+      out += '<text x="' + (L - 8) + '" y="' + (yy + 4) + '" fill="' + txtC + '" font-size="11" text-anchor="end">' + eur0.format(v) + '</text>';
     }
-    out += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(0) + '" y2="' + y(0) + '" stroke="#e2e8f0" stroke-width="1.5" stroke-dasharray="4 4"/>';
+    out += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(0) + '" y2="' + y(0) + '" stroke="' + zeroC + '" stroke-width="1.5" stroke-dasharray="4 4"/>';
     var step = H <= 12 ? 1 : (H <= 24 ? 2 : 3);
     for (var m = 0; m <= H; m += step) {
-      out += '<text x="' + x(m) + '" y="' + (Hh - 10) + '" fill="#94a3b8" font-size="11" text-anchor="middle">' + m + '</text>';
+      out += '<text x="' + x(m) + '" y="' + (Hh - 10) + '" fill="' + txtC + '" font-size="11" text-anchor="middle">' + m + '</text>';
     }
     var pts = path.map(function (v, m) { return x(m).toFixed(1) + ',' + y(v).toFixed(1); }).join(' ');
-    out += '<polyline points="' + pts + '" fill="none" stroke="#3b82f6" stroke-width="3" stroke-linejoin="round"/>';
+    out += '<polyline points="' + pts + '" fill="none" stroke="#2563eb" stroke-width="3" stroke-linejoin="round"/>';
     var lastI = path.length - 1;
-    out += '<circle cx="' + x(lastI).toFixed(1) + '" cy="' + y(path[lastI]).toFixed(1) + '" r="4.5" fill="#3b82f6"/>';
-    svg.innerHTML = out;
+    out += '<circle cx="' + x(lastI).toFixed(1) + '" cy="' + y(path[lastI]).toFixed(1) + '" r="4.5" fill="#2563eb"/>';
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + Hh + '" width="100%" font-family="system-ui,sans-serif">' + out + '</svg>';
+  }
+
+  function drawChart(path, H) {
+    $('chart').innerHTML = chartSvg(path, H, false);
   }
 
   function renderTable(rows) {
@@ -315,38 +317,84 @@
     render();
     $('resultados').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
-  $('dl').addEventListener('click', function () {
+  function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+  function reportHtml() {
+    var p = last.p, r = last.r, H = p.horizon;
+    var rows = r.rows.map(function (x) {
+      return '<tr><td>' + x.m + '</td><td>' + num1.format(x.newC) + '</td><td>' + eur0.format(x.net) + '</td><td>' + eur0.format(x.cum) + '</td></tr>';
+    }).join('');
+    var ratio = p.setup > 0 ? eur2.format(r.sumNet / p.setup) : '—';
+    var payback = r.payback === null ? 'No se recupera en el horizonte' : 'Mes ' + r.payback;
+    var css = 'body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:880px;margin:32px auto;padding:0 20px;color:#0f172a;line-height:1.45}' +
+      'h1{font-size:1.6rem;margin:0 0 4px}h2{font-size:1.1rem;margin:28px 0 10px}.sub{color:#475569;margin:0 0 20px}' +
+      '.kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px}.kpi{border:1px solid #e2e8f0;border-radius:10px;padding:12px}' +
+      '.kpi span{display:block;color:#475569;font-size:.8rem}.kpi strong{font-size:1.25rem}' +
+      'table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{padding:6px;border-bottom:1px solid #e2e8f0;text-align:right}th{color:#475569;font-weight:600}' +
+      'dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;font-size:.92rem}dt{color:#475569}dd{margin:0}' +
+      '.note{color:#475569;font-size:.85rem;margin-top:24px}@media print{body{margin:12mm}.kpi,table{break-inside:avoid}}';
+    var supuestos = [
+      ['Contactos nuevos al mes', p.contacts],
+      ['Tasa de cierre actual', (p.close * 100) + ' %'],
+      ['Mejora del cierre con el CRM', (p.uplift * 100) + ' %'],
+      ['Ticket medio', eur0.format(p.ticket)],
+      ['Margen bruto', (p.margin * 100) + ' %'],
+      ['Compras repetidas al año', p.repeat],
+      ['Clientes que se pierden al mes', (p.churn * 100) + ' %'],
+      ['Horas semanales en tareas manuales', p.hours],
+      ['Horas que el CRM elimina', (p.saved * 100) + ' %'],
+      ['Coste por hora', eur0.format(p.rate)],
+      ['Herramientas al mes', eur0.format(p.tools)],
+      ['Inversión inicial (' + last.pack.name + ')', eur0.format(p.setup)],
+      ['Meses hasta adopción plena', p.ramp],
+      ['Horizonte', H + ' meses']
+    ].map(function (d) { return '<dt>' + esc(d[0]) + '</dt><dd>' + esc(d[1]) + '</dd>'; }).join('');
+    return '<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Informe CRM Pro</title><style>' + css + '</style></head><body>' +
+      '<h1>Informe del Simulador CRM Pro</h1>' +
+      '<p class="sub">Air Web Management · Estimación para ' + H + ' meses</p>' +
+      '<div class="kpis">' +
+      '<div class="kpi"><span>Retorno por cada 1 € invertido</span><strong>' + ratio + '</strong></div>' +
+      '<div class="kpi"><span>Beneficio neto tras la inversión</span><strong>' + eur0.format(r.cum) + '</strong></div>' +
+      '<div class="kpi"><span>Mes en que se recupera la inversión</span><strong>' + payback + '</strong></div>' +
+      '<div class="kpi"><span>Clientes nuevos al mes (estimados)</span><strong>' + num1.format(r.newTotal / H) + '</strong></div>' +
+      '</div>' +
+      '<h2>Conclusión</h2><p>' + esc(last.text) + '</p>' +
+      '<h2>Balance acumulado mes a mes</h2>' + chartSvg(r.path, H, true) +
+      '<h2>Supuestos</h2><dl>' + supuestos + '</dl>' +
+      '<h2>Detalle mes a mes</h2><table><thead><tr><th>Mes</th><th>Clientes nuevos</th><th>Balance del mes</th><th>Balance acumulado</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+      '<p class="note">Estimación orientativa a partir de los supuestos indicados. No garantiza resultados. Cómo se calcula: clientes nuevos = contactos × cierre × mejora × adopción; beneficio = ventas × margen + horas ahorradas × coste por hora − herramientas.</p>' +
+      '</body></html>';
+  }
+
+  function msg(t) { $('dlMsg').textContent = t; }
+
+  $('dlHtml').addEventListener('click', function () {
     render();
-    var text = summaryText();
-    $('sumText').value = text;
-    $('sumBox').hidden = false;
-    $('copyMsg').textContent = '';
     try {
-      var blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+      var blob = new Blob([reportHtml()], { type: 'text/html;charset=utf-8' });
       var a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = 'resumen-crm-pro.txt';
+      a.download = 'informe-crm-pro.html';
       document.body.appendChild(a);
       a.click();
-      setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 0);
-    } catch (e) { /* si la descarga está bloqueada, queda el texto en pantalla */ }
-  });
-  $('copy').addEventListener('click', function () {
-    var ta = $('sumText');
-    ta.select();
-    var done = false;
-    if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(ta.value).then(function () {
-        $('copyMsg').textContent = 'Copiado.';
-      }, function () { fallbackCopy(); });
-    } else {
-      fallbackCopy();
-    }
-    function fallbackCopy() {
-      try { done = document.execCommand('copy'); } catch (e) { done = false; }
-      $('copyMsg').textContent = done ? 'Copiado.' : 'Selecciona el texto y pulsa Ctrl+C (o Cmd+C).';
+      setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+      msg('Si no se descarga, abre esta página en una pestaña normal del navegador (no en una vista previa) e inténtalo de nuevo.');
+    } catch (e) {
+      msg('Tu navegador no permite descargar archivos desde aquí. Usa «Guardar como PDF» o abre la página en una pestaña normal.');
     }
   });
+
+  $('dlPdf').addEventListener('click', function () {
+    render();
+    var w = window.open('', '_blank');
+    if (!w) { msg('El navegador ha bloqueado la ventana nueva. Permite ventanas emergentes para esta página e inténtalo de nuevo.'); return; }
+    w.document.open();
+    w.document.write(reportHtml());
+    w.document.close();
+    setTimeout(function () { w.focus(); w.print(); }, 400);
+    msg('Se abre el informe. En el diálogo de impresión, elige «Guardar como PDF».');
+  });
+
   $('adv').addEventListener('change', function () {
     $('detail').hidden = !this.checked;
   });
