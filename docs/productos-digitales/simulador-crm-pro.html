@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulador CRM Pro – Air Web Management</title>
+<style>
+  :root { --bg:#0f172a; --panel:#1e293b; --line:#334155; --text:#f8fafc; --muted:#94a3b8; --accent:#3b82f6; --ok:#22c55e; --warn:#f59e0b; --bad:#ef4444; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.45; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 32px 20px 48px; }
+  .eyebrow { margin: 0; color: #93c5fd; font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+  h1 { font-size: clamp(1.6rem, 3.2vw, 2.2rem); margin: 6px 0 8px; }
+  h2 { font-size: 1.1rem; margin: 0 0 14px; }
+  .intro { color: #cbd5e1; max-width: 740px; margin: 0 0 24px; }
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 20px; align-items: start; }
+  .panel { background: var(--panel); border-radius: 14px; padding: 22px; min-width: 0; }
+  .panel + .panel { margin-top: 0; }
+  .block { margin-bottom: 18px; }
+  .block h3 { font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: #93c5fd; margin: 0 0 6px; }
+  .field { display: grid; grid-template-columns: minmax(0, 1fr) 118px; gap: 12px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .field label { font-size: .92rem; }
+  .field small { display: block; color: var(--muted); font-size: .76rem; }
+  input[type=number] { width: 100%; padding: 7px 9px; border-radius: 8px; border: 1px solid #475569; background: var(--bg); color: var(--text); text-align: right; font: inherit; }
+  input[type=number]:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .scen { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 8px; align-items: center; font-size: .88rem; padding: 6px 0; border-bottom: 1px solid var(--line); }
+  .scen input { padding: 6px 8px; }
+  .scen-head { color: var(--muted); font-size: .76rem; text-transform: uppercase; letter-spacing: .06em; }
+  .warn { display: none; margin: 0 0 14px; padding: 10px 12px; border-radius: 10px; background: rgba(245,158,11,.12); border: 1px solid var(--warn); color: #fde68a; font-size: .88rem; }
+  .warn.show { display: block; }
+  .kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+  .kpi { background: var(--bg); border-radius: 12px; padding: 14px; }
+  .kpi span { display: block; font-size: .78rem; color: var(--muted); margin-bottom: 4px; }
+  .kpi strong { font-size: 1.35rem; }
+  .kpi.main strong { color: var(--ok); }
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: .86rem; }
+  th, td { padding: 8px 6px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+  th:first-child, td:first-child { text-align: left; }
+  th { color: var(--muted); font-weight: 600; font-size: .76rem; text-transform: uppercase; letter-spacing: .04em; }
+  .chart-title { font-size: .92rem; margin: 20px 0 4px; }
+  .chart-note { color: var(--muted); font-size: .8rem; margin: 0 0 8px; }
+  svg.chart { width: 100%; height: auto; display: block; background: var(--bg); border-radius: 12px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: .8rem; color: #cbd5e1; margin-top: 8px; }
+  .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 6px; }
+  ol.how { margin: 0; padding-left: 20px; color: #cbd5e1; font-size: .92rem; }
+  ol.how li { margin-bottom: 8px; }
+  code { background: var(--bg); padding: 1px 6px; border-radius: 6px; font-size: .86em; }
+  .legal { margin-top: 20px; color: var(--muted); font-size: .8rem; }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+  @media (max-width: 480px) { .kpis { grid-template-columns: 1fr; } .field { grid-template-columns: 1fr 96px; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <p class="eyebrow">Air Web Management</p>
+  <h1>Simulador CRM Pro</h1>
+  <p class="intro">Calcula cuánto puede devolverte un CRM con tus cifras reales. Cambia los valores de la columna izquierda: los resultados y el gráfico se actualizan al momento. Todos los supuestos están a la vista y puedes modificarlos.</p>
+
+  <div class="grid">
+    <section class="panel" aria-labelledby="datos">
+      <h2 id="datos">Tus datos</h2>
+
+      <div class="block">
+        <h3>Ventas actuales</h3>
+        <div class="field"><label for="contacts">Contactos nuevos al mes<small>Personas que llegan a tu equipo cada mes</small></label><input id="contacts" type="number" min="0" step="1" value="120"></div>
+        <div class="field"><label for="close">Tasa de cierre actual (%)<small>De cada 100 contactos, cuántos compran</small></label><input id="close" type="number" min="0" max="100" step="0.5" value="15"></div>
+        <div class="field"><label for="ticket">Ticket medio (€)<small>Importe medio de cada venta</small></label><input id="ticket" type="number" min="0" step="10" value="400"></div>
+        <div class="field"><label for="margin">Margen bruto (%)<small>Parte del ingreso que te queda tras costes directos</small></label><input id="margin" type="number" min="0" max="100" step="1" value="45"></div>
+        <div class="field"><label for="repeat">Compras repetidas al año por cliente<small>Clientes que ya compraron y vuelven</small></label><input id="repeat" type="number" min="0" step="0.1" value="1.5"></div>
+        <div class="field"><label for="churn">Clientes que se pierden al mes (%)<small>Abandono sobre la base activa</small></label><input id="churn" type="number" min="0" max="100" step="0.5" value="3"></div>
+      </div>
+
+      <div class="block">
+        <h3>Efecto del CRM</h3>
+        <div class="field"><label for="uplift">Mejora relativa de la tasa de cierre (%)<small>Cuánto sube tu cierre con el CRM (escenario medio)</small></label><input id="uplift" type="number" min="0" max="500" step="1" value="10"></div>
+        <div class="field"><label for="hours">Horas semanales en tareas manuales<small>Seguimiento, copia de datos, recordatorios…</small></label><input id="hours" type="number" min="0" max="168" step="1" value="6"></div>
+        <div class="field"><label for="saved">Horas que el CRM elimina (%)<small>Parte de esas horas que desaparece</small></label><input id="saved" type="number" min="0" max="100" step="5" value="50"></div>
+        <div class="field"><label for="rate">Coste por hora de tu equipo (€)<small>Coste real, con cargas sociales</small></label><input id="rate" type="number" min="0" step="1" value="22"></div>
+      </div>
+
+      <div class="block">
+        <h3>Costes e inversión</h3>
+        <div class="field"><label for="tools">Herramientas al mes (€)<small>Licencias y software que pagas cada mes</small></label><input id="tools" type="number" min="0" step="5" value="60"></div>
+        <div class="field"><label for="setup">Inversión inicial (€)<small>Implantación, configuración y formación</small></label><input id="setup" type="number" min="0" step="50" value="1490"></div>
+        <div class="field"><label for="ramp">Meses hasta adopción plena<small>0 = efecto inmediato</small></label><input id="ramp" type="number" min="0" max="36" step="1" value="3"></div>
+        <div class="field"><label for="horizon">Horizonte del cálculo (meses)<small>Entre 1 y 36</small></label><input id="horizon" type="number" min="1" max="36" step="1" value="12"></div>
+      </div>
+
+      <div class="block">
+        <h3>Escenarios</h3>
+        <div class="scen scen-head"><span>Escenario</span><span>Peso (%)</span><span>Intensidad ×</span></div>
+        <div class="scen"><span>Conservador</span><input id="wLow" type="number" min="0" step="5" value="25"><input id="mLow" type="number" min="0" step="0.1" value="0.5"></div>
+        <div class="scen"><span>Medio</span><input id="wMid" type="number" min="0" step="5" value="50"><input id="mMid" type="number" min="0" step="0.1" value="1"></div>
+        <div class="scen"><span>Optimista</span><input id="wHigh" type="number" min="0" step="5" value="25"><input id="mHigh" type="number" min="0" step="0.1" value="1.5"></div>
+        <p class="note" style="color:var(--muted);font-size:.8rem;margin:8px 0 0">La intensidad multiplica la mejora de cierre y las horas que elimina el CRM. Los pesos se normalizan si no suman 100.</p>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="resultados">
+      <h2 id="resultados">Resultados</h2>
+      <div id="warn" class="warn" role="alert"></div>
+      <div class="kpis">
+        <div class="kpi main"><span>Retorno por cada 1 € invertido (media ponderada)</span><strong id="kRatio">–</strong></div>
+        <div class="kpi"><span>Beneficio neto tras inversión (media ponderada)</span><strong id="kNet">–</strong></div>
+        <div class="kpi"><span>Mes de recuperación (escenario medio)</span><strong id="kPayback">–</strong></div>
+        <div class="kpi"><span>Clientes nuevos en el periodo (media ponderada)</span><strong id="kNew">–</strong></div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Escenario</th><th>Peso</th><th>Clientes nuevos</th><th>€ por € invertido</th><th>Beneficio neto</th><th>Recupera en</th></tr></thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+
+      <p class="chart-title">Balance acumulado mes a mes</p>
+      <p class="chart-note">Línea por escenario. Cuando cruza la línea de cero, la inversión está recuperada.</p>
+      <svg id="chart" class="chart" viewBox="0 0 600 280" role="img" aria-label="Balance acumulado por escenario"></svg>
+      <div class="legend">
+        <span><i style="background:#f59e0b"></i>Conservador</span>
+        <span><i style="background:#3b82f6"></i>Medio</span>
+        <span><i style="background:#22c55e"></i>Optimista</span>
+      </div>
+    </section>
+  </div>
+
+  <section class="panel" style="margin-top:20px" aria-labelledby="como">
+    <h2 id="como">Cómo se calcula</h2>
+    <ol class="how">
+      <li><strong>Clientes nuevos al mes</strong> = contactos × tasa de cierre × mejora relativa × intensidad del escenario × avance de la adopción.</li>
+      <li><strong>Base activa</strong>: cada mes pierdes el porcentaje de abandono y se suman los clientes nuevos.</li>
+      <li><strong>Beneficio por ventas</strong> = (clientes nuevos × ticket + base activa × compras repetidas al año ÷ 12 × ticket) × margen bruto.</li>
+      <li><strong>Valor del tiempo</strong> = horas semanales × 4,33 semanas × % de horas eliminadas × intensidad × coste por hora.</li>
+      <li><strong>Balance mensual</strong> = beneficio por ventas + valor del tiempo − herramientas. El balance acumulado empieza en menos la inversión inicial.</li>
+      <li><strong>Media ponderada</strong>: cada escenario pesa lo que indica su peso (normalizado a 100 %). Los resultados de la tabla son los de cada escenario; el resumen superior es la media de los tres.</li>
+      <li><strong>Retorno por cada 1 €</strong> = beneficio neto acumulado del periodo, sin restar la inversión, dividido entre la inversión. Si es 2, por cada euro invertido recuperas dos euros de beneficio.</li>
+    </ol>
+  </section>
+
+  <section class="panel cta" style="margin-top:20px" aria-labelledby="siguiente">
+    <h2 id="siguiente">Qué hacer con este resultado</h2>
+    <p style="color:#cbd5e1;margin:0 0 10px">Este simulador te enseña cuánto depende el resultado de cada supuesto. La versión completa te ayuda a decidir con cifras, no con intuiciones: con tus datos reales, ajustas cada escenario, ves cuándo se recupera la inversión y compruebas si el CRM compensa antes de comprarlo.</p>
+    <ul style="color:#cbd5e1;margin:0 0 14px;padding-left:20px;font-size:.92rem">
+      <li>Escenarios conservador, medio y optimista, con pesos editables.</li>
+      <li>Todos los supuestos visibles: nada oculto en el cálculo.</li>
+      <li>Balance mes a mes y mes de recuperación.</li>
+    </ul>
+    <p style="color:var(--muted);font-size:.82rem;margin:0">Los resultados dependen de tus datos y de los supuestos que elijas. Si los supuestos son optimistas, el resultado también lo será: revisa siempre el escenario conservador antes de decidir.</p>
+  </section>
+
+  <p class="legal">Estimación orientativa a partir de los supuestos que indicas. No garantiza resultados. Los valores por defecto son un ejemplo, no una promesa de rendimiento.</p>
+</main>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var eur0 = new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
+  var eur2 = new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR', minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  var num1 = new Intl.NumberFormat('es-ES', { maximumFractionDigits: 1 });
+  var WEEKS = 4.33;
+  var COLORS = ['#f59e0b', '#3b82f6', '#22c55e'];
+
+  function val(id, min, max, def) {
+    var v = parseFloat($(id).value);
+    if (isNaN(v)) v = def;
+    return Math.min(max, Math.max(min, v));
+  }
+
+  function read() {
+    return {
+      p: {
+        contacts: val('contacts', 0, 1e6, 0),
+        close: val('close', 0, 100, 0) / 100,
+        uplift: val('uplift', 0, 500, 0) / 100,
+        ticket: val('ticket', 0, 1e7, 0),
+        margin: val('margin', 0, 100, 0) / 100,
+        repeat: val('repeat', 0, 52, 0),
+        churn: val('churn', 0, 100, 0) / 100,
+        hours: val('hours', 0, 168, 0),
+        saved: val('saved', 0, 100, 0) / 100,
+        rate: val('rate', 0, 1e4, 0),
+        tools: val('tools', 0, 1e6, 0),
+        setup: val('setup', 0, 1e7, 0),
+        ramp: val('ramp', 0, 36, 0),
+        horizon: Math.round(val('horizon', 1, 36, 12))
+      },
+      scen: [
+        { name: 'Conservador', w: val('wLow', 0, 1000, 0), m: val('mLow', 0, 10, 0) },
+        { name: 'Medio', w: val('wMid', 0, 1000, 0), m: val('mMid', 0, 10, 0) },
+        { name: 'Optimista', w: val('wHigh', 0, 1000, 0), m: val('mHigh', 0, 10, 0) }
+      ]
+    };
+  }
+
+  // Un escenario: devuelve balance mensual acumulado y totales.
+  function run(s, p) {
+    var closedPerMonth = p.contacts * p.close;          // clientes que cierras hoy
+    var timeValueFull = p.hours * WEEKS * p.saved * s.m * p.rate; // valor mensual del tiempo a plena adopción
+    var active = 0, newTotal = 0, cum = -p.setup, sumNet = 0, payback = null;
+    var path = [-p.setup];
+    for (var m = 1; m <= p.horizon; m++) {
+      var ramp = p.ramp > 0 ? Math.min(1, m / p.ramp) : 1;
+      active = active * (1 - p.churn);                          // abandono sobre la base existente
+      var newC = closedPerMonth * p.uplift * s.m * ramp;        // clientes nuevos gracias al CRM
+      var revenue = (newC + active * p.repeat / 12) * p.ticket; // ventas de nuevos y recurrentes
+      var profit = revenue * p.margin;
+      var time = timeValueFull * ramp;
+      var net = profit + time - p.tools;
+      active += newC;
+      newTotal += newC;
+      sumNet += net;
+      cum += net;
+      path.push(cum);
+      if (payback === null && cum >= 0) payback = m;
+    }
+    return {
+      net: cum,                                          // beneficio tras inversión
+      ratio: p.setup > 0 ? sumNet / p.setup : null,      // € de beneficio por € invertido
+      payback: payback,
+      newTotal: newTotal,
+      path: path
+    };
+  }
+
+  function drawChart(runs, H) {
+    var svg = $('chart');
+    var W = 600, Hh = 280, L = 62, R = 16, T = 16, B = 34;
+    var all = [];
+    runs.forEach(function (r) { r.path.forEach(function (v) { all.push(v); }); });
+    var min = Math.min.apply(null, all.concat([0])), max = Math.max.apply(null, all.concat([0]));
+    if (max === min) { max = min + 1; }
+    var pad = (max - min) * 0.08; min -= pad; max += pad;
+    function x(m) { return L + (W - L - R) * (m / Math.max(1, H)); }
+    function y(v) { return T + (Hh - T - B) * (1 - (v - min) / (max - min)); }
+    var out = '';
+    // ejes y rejilla
+    for (var i = 0; i <= 4; i++) {
+      var v = min + (max - min) * i / 4, yy = y(v);
+      out += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + yy + '" y2="' + yy + '" stroke="#334155" stroke-width="1"/>';
+      out += '<text x="' + (L - 8) + '" y="' + (yy + 4) + '" fill="#94a3b8" font-size="11" text-anchor="end">' + eur0.format(v) + '</text>';
+    }
+    // línea de cero
+    out += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(0) + '" y2="' + y(0) + '" stroke="#e2e8f0" stroke-width="1.5" stroke-dasharray="4 4"/>';
+    // eje x: meses
+    var step = H <= 12 ? 1 : (H <= 24 ? 2 : 3);
+    for (var m = 0; m <= H; m += step) {
+      out += '<text x="' + x(m) + '" y="' + (Hh - 10) + '" fill="#94a3b8" font-size="11" text-anchor="middle">' + m + '</text>';
+    }
+    out += '<text x="' + (W - R) + '" y="' + (Hh - 10) + '" fill="#64748b" font-size="11" text-anchor="end"> meses</text>';
+    // series
+    runs.forEach(function (r, k) {
+      var pts = r.path.map(function (v, m) { return x(m).toFixed(1) + ',' + y(v).toFixed(1); }).join(' ');
+      out += '<polyline points="' + pts + '" fill="none" stroke="' + COLORS[k] + '" stroke-width="2.5" stroke-linejoin="round"/>';
+      var last = r.path.length - 1;
+      out += '<circle cx="' + x(last).toFixed(1) + '" cy="' + y(r.path[last]).toFixed(1) + '" r="4" fill="' + COLORS[k] + '"/>';
+    });
+    svg.innerHTML = out;
+  }
+
+  function render() {
+    var d = read(), p = d.p, sc = d.scen;
+    var sumW = sc.reduce(function (a, s) { return a + s.w; }, 0);
+    var warn = $('warn');
+    if (sumW <= 0) {
+      warn.textContent = 'Pon al menos un peso mayor que 0 en los escenarios.';
+      warn.classList.add('show');
+      return;
+    }
+    if (Math.abs(sumW - 100) > 0.01) {
+      warn.textContent = 'Los pesos suman ' + num1.format(sumW) + ' %. Se normalizan a 100 % para calcular la media.';
+      warn.classList.add('show');
+    } else {
+      warn.textContent = '';
+      warn.classList.remove('show');
+    }
+
+    var runs = sc.map(function (s) { return run(s, p); });
+    var tbody = $('tbody');
+    tbody.innerHTML = '';
+    var wRatio = 0, wNet = 0, wNew = 0, ratioOk = p.setup > 0;
+    sc.forEach(function (s, k) {
+      var r = runs[k], pw = s.w / sumW;
+      wNet += pw * r.net;
+      wNew += pw * r.newTotal;
+      if (ratioOk) wRatio += pw * r.ratio;
+      var tr = document.createElement('tr');
+      var cells = [
+        s.name,
+        num1.format(pw * 100) + ' %',
+        num1.format(r.newTotal),
+        ratioOk ? eur2.format(r.ratio) : '—',
+        eur0.format(r.net),
+        r.payback === null ? 'No se recupera' : 'Mes ' + r.payback
+      ];
+      cells.forEach(function (c) { var td = document.createElement('td'); td.textContent = c; tr.appendChild(td); });
+      tbody.appendChild(tr);
+    });
+
+    $('kRatio').textContent = ratioOk ? eur2.format(wRatio) : '—';
+    $('kNet').textContent = eur0.format(wNet);
+    var mid = runs[1];
+    $('kPayback').textContent = mid.payback === null ? 'No se recupera' : 'Mes ' + mid.payback;
+    $('kNew').textContent = num1.format(wNew);
+    drawChart(runs, p.horizon);
+  }
+
+  document.querySelectorAll('input').forEach(function (i) {
+    i.addEventListener('input', render);
+    i.addEventListener('change', render);
+  });
+  render();
+})();
+</script>
+</body>
+</html>
