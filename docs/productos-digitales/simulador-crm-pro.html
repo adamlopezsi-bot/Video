@@ -48,6 +48,26 @@
   ol.how { margin: 0; padding-left: 20px; color: #cbd5e1; font-size: .92rem; }
   ol.how li { margin-bottom: 8px; }
   .legal { margin-top: 20px; color: var(--muted); font-size: .8rem; }
+  #report { color: var(--text); }
+  #report h2 { font-size: 1.05rem; margin: 22px 0 10px; }
+  #report .sub { color: #cbd5e1; margin: 0 0 16px; }
+  #report dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; font-size: .92rem; }
+  #report dt { color: var(--muted); }
+  #report dd { margin: 0; }
+  #report table { width: 100%; border-collapse: collapse; font-size: .86rem; }
+  #report th, #report td { padding: 6px; border-bottom: 1px solid var(--line); text-align: right; }
+  #report th { color: var(--muted); font-weight: 600; }
+  @media print {
+    body { background: #fff; color: #000; }
+    body * { visibility: hidden; }
+    #report, #report * { visibility: visible; }
+    #report { position: absolute; left: 0; top: 0; width: 100%; background: #fff; color: #000; padding: 0; }
+    #report .panel-inner { background: #fff; }
+    #report dt, #report th, #report .sub, #report .note { color: #334155; }
+    #report .kpi { background: #f1f5f9; }
+    #report td, #report th { border-color: #cbd5e1; }
+    .no-print { display: none !important; }
+  }
   @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
   @media (max-width: 480px) { .kpis { grid-template-columns: 1fr; } .field { grid-template-columns: 1fr 96px; } }
 </style>
@@ -148,6 +168,16 @@
       <li><strong>Balance mensual</strong> = beneficio por ventas + valor del tiempo − herramientas. El balance empieza en menos la inversión inicial.</li>
       <li><strong>Retorno por cada 1 €</strong> = beneficio acumulado del periodo entre la inversión inicial.</li>
     </ol>
+  </section>
+
+  <section id="report" class="panel" style="margin-top:20px" hidden aria-labelledby="repTitle">
+    <div class="panel-inner">
+      <div class="no-print" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:12px">
+        <h2 id="repTitle" style="margin:0">Tu informe</h2>
+        <button id="printBtn" class="btn alt" type="button">Imprimir / Guardar como PDF</button>
+      </div>
+      <div id="reportBody"></div>
+    </div>
   </section>
 
   <p class="legal">Estimación orientativa a partir de los supuestos que indicas. No garantiza resultados.</p>
@@ -291,6 +321,8 @@
     drawChart(r.path, H);
     renderTable(r.rows);
     last = { p: p, r: r, text: text, pack: pack };
+    $('reportBody').innerHTML = reportBody();
+    $('report').hidden = false;
   }
 
   function summaryText() {
@@ -319,20 +351,13 @@
   });
   function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
 
-  function reportHtml() {
+  function reportBody() {
     var p = last.p, r = last.r, H = p.horizon;
     var rows = r.rows.map(function (x) {
       return '<tr><td>' + x.m + '</td><td>' + num1.format(x.newC) + '</td><td>' + eur0.format(x.net) + '</td><td>' + eur0.format(x.cum) + '</td></tr>';
     }).join('');
     var ratio = p.setup > 0 ? eur2.format(r.sumNet / p.setup) : '—';
     var payback = r.payback === null ? 'No se recupera en el horizonte' : 'Mes ' + r.payback;
-    var css = 'body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:880px;margin:32px auto;padding:0 20px;color:#0f172a;line-height:1.45}' +
-      'h1{font-size:1.6rem;margin:0 0 4px}h2{font-size:1.1rem;margin:28px 0 10px}.sub{color:#475569;margin:0 0 20px}' +
-      '.kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px}.kpi{border:1px solid #e2e8f0;border-radius:10px;padding:12px}' +
-      '.kpi span{display:block;color:#475569;font-size:.8rem}.kpi strong{font-size:1.25rem}' +
-      'table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{padding:6px;border-bottom:1px solid #e2e8f0;text-align:right}th{color:#475569;font-weight:600}' +
-      'dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;font-size:.92rem}dt{color:#475569}dd{margin:0}' +
-      '.note{color:#475569;font-size:.85rem;margin-top:24px}@media print{body{margin:12mm}.kpi,table{break-inside:avoid}}';
     var supuestos = [
       ['Contactos nuevos al mes', p.contacts],
       ['Tasa de cierre actual', (p.close * 100) + ' %'],
@@ -349,8 +374,7 @@
       ['Meses hasta adopción plena', p.ramp],
       ['Horizonte', H + ' meses']
     ].map(function (d) { return '<dt>' + esc(d[0]) + '</dt><dd>' + esc(d[1]) + '</dd>'; }).join('');
-    return '<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Informe CRM Pro</title><style>' + css + '</style></head><body>' +
-      '<h1>Informe del Simulador CRM Pro</h1>' +
+    return '<h1>Informe del Simulador CRM Pro</h1>' +
       '<p class="sub">Air Web Management · Estimación para ' + H + ' meses</p>' +
       '<div class="kpis">' +
       '<div class="kpi"><span>Retorno por cada 1 € invertido</span><strong>' + ratio + '</strong></div>' +
@@ -362,9 +386,20 @@
       '<h2>Balance acumulado mes a mes</h2>' + chartSvg(r.path, H, true) +
       '<h2>Supuestos</h2><dl>' + supuestos + '</dl>' +
       '<h2>Detalle mes a mes</h2><table><thead><tr><th>Mes</th><th>Clientes nuevos</th><th>Balance del mes</th><th>Balance acumulado</th></tr></thead><tbody>' + rows + '</tbody></table>' +
-      '<p class="note">Estimación orientativa a partir de los supuestos indicados. No garantiza resultados. Cómo se calcula: clientes nuevos = contactos × cierre × mejora × adopción; beneficio = ventas × margen + horas ahorradas × coste por hora − herramientas.</p>' +
-      '</body></html>';
+      '<p class="note">Estimación orientativa a partir de los supuestos indicados. No garantiza resultados. Cómo se calcula: clientes nuevos = contactos × cierre × mejora × adopción; beneficio = ventas × margen + horas ahorradas × coste por hora − herramientas.</p>';
   }
+
+  function reportHtml() {
+    return '<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Informe CRM Pro</title><style>' + REPORT_CSS + '</style></head><body>' + reportBody() + '</body></html>';
+  }
+
+  var REPORT_CSS = 'body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:880px;margin:32px auto;padding:0 20px;color:#0f172a;line-height:1.45}' +
+      'h1{font-size:1.6rem;margin:0 0 4px}h2{font-size:1.1rem;margin:28px 0 10px}.sub{color:#475569;margin:0 0 20px}' +
+      '.kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px}.kpi{border:1px solid #e2e8f0;border-radius:10px;padding:12px}' +
+      '.kpi span{display:block;color:#475569;font-size:.8rem}.kpi strong{font-size:1.25rem}' +
+      'table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{padding:6px;border-bottom:1px solid #e2e8f0;text-align:right}th{color:#475569;font-weight:600}' +
+      'dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;font-size:.92rem}dt{color:#475569}dd{margin:0}' +
+      '.note{color:#475569;font-size:.85rem;margin-top:24px}@media print{body{margin:12mm}.kpi,table{break-inside:avoid}}';
 
   function msg(t) { $('dlMsg').textContent = t; }
 
@@ -384,22 +419,13 @@
     }
   });
 
+  $('printBtn').addEventListener('click', function () {
+    window.print();
+  });
   $('dlPdf').addEventListener('click', function () {
     render();
-    // Sin ventana nueva (los navegadores la bloquean): imprime el informe desde un iframe oculto.
-    var old = document.getElementById('printFrame');
-    if (old) old.remove();
-    var f = document.createElement('iframe');
-    f.id = 'printFrame';
-    f.setAttribute('aria-hidden', 'true');
-    f.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden';
-    f.onload = function () {
-      try { f.contentWindow.focus(); f.contentWindow.print(); }
-      catch (e) { msg('No se pudo abrir la impresión aquí. Usa «Descargar informe (.html)» y ábrelo en el navegador para guardarlo como PDF.'); }
-    };
-    document.body.appendChild(f);
-    f.srcdoc = reportHtml();
-    msg('Se abre el diálogo de impresión. Elige «Guardar como PDF» como destino.');
+    $('report').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    msg('Pulsa «Imprimir / Guardar como PDF» en el informe de abajo y elige «Guardar como PDF».');
   });
 
   $('adv').addEventListener('change', function () {
