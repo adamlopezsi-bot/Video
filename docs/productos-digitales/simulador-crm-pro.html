@@ -386,13 +386,20 @@
 
   $('dlPdf').addEventListener('click', function () {
     render();
-    var w = window.open('', '_blank');
-    if (!w) { msg('El navegador ha bloqueado la ventana nueva. Permite ventanas emergentes para esta página e inténtalo de nuevo.'); return; }
-    w.document.open();
-    w.document.write(reportHtml());
-    w.document.close();
-    setTimeout(function () { w.focus(); w.print(); }, 400);
-    msg('Se abre el informe. En el diálogo de impresión, elige «Guardar como PDF».');
+    // Sin ventana nueva (los navegadores la bloquean): imprime el informe desde un iframe oculto.
+    var old = document.getElementById('printFrame');
+    if (old) old.remove();
+    var f = document.createElement('iframe');
+    f.id = 'printFrame';
+    f.setAttribute('aria-hidden', 'true');
+    f.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden';
+    f.onload = function () {
+      try { f.contentWindow.focus(); f.contentWindow.print(); }
+      catch (e) { msg('No se pudo abrir la impresión aquí. Usa «Descargar informe (.html)» y ábrelo en el navegador para guardarlo como PDF.'); }
+    };
+    document.body.appendChild(f);
+    f.srcdoc = reportHtml();
+    msg('Se abre el diálogo de impresión. Elige «Guardar como PDF» como destino.');
   });
 
   $('adv').addEventListener('change', function () {
