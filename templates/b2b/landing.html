@@ -3,38 +3,53 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Creación de webs corporativas y tiendas para pymes y autónomos: precios cerrados, proceso claro y un simulador de retorno de inversión transparente.">
   <title>Web on Air Management. By AA. | Creación de páginas web profesionales</title>
   <style>
     :root {
       --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
       --ink: #0f172a;
       --muted: #64748b;
       --bg: #ffffff;
       --soft: #f1f5f9;
+      --line: #e2e8f0;
+      --ok: #15803d;
+      --warn: #b45309;
       --radius: 14px;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.6; }
     .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
-    header { position: sticky; top: 0; background: #fff; border-bottom: 1px solid #e2e8f0; z-index: 10; }
+    header { position: sticky; top: 0; background: rgba(255,255,255,.96); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); z-index: 10; }
     header .wrap { display: flex; justify-content: space-between; align-items: center; height: 68px; }
     .logo { font-weight: 800; font-size: 1.2rem; color: var(--primary); text-decoration: none; }
     nav a { color: var(--ink); text-decoration: none; margin-left: 24px; font-size: 0.95rem; }
-    .btn { display: inline-block; background: var(--primary); color: #fff; padding: 14px 26px; border-radius: 999px; text-decoration: none; font-weight: 600; }
+    nav a:hover { color: var(--primary); }
+    .btn { display: inline-block; background: var(--primary); color: #fff; padding: 14px 26px; border-radius: 999px; text-decoration: none; font-weight: 600; border: 0; cursor: pointer; font: inherit; font-weight: 600; }
+    .btn:hover { background: var(--primary-dark); }
     .btn.ghost { background: transparent; color: var(--primary); border: 2px solid var(--primary); }
+    .btn.ghost:hover { background: #eff6ff; }
+    :focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
     section { padding: 88px 0; }
     .hero { padding: 120px 0 96px; background: linear-gradient(180deg, #eff6ff, #fff); }
     .hero h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1.1; letter-spacing: -0.02em; max-width: 820px; }
     .hero p.lead { font-size: 1.2rem; color: var(--muted); margin: 24px 0 36px; max-width: 640px; }
+    .hero-facts { display: flex; gap: 32px; flex-wrap: wrap; margin-top: 56px; padding-top: 28px; border-top: 1px solid var(--line); }
+    .hero-facts div { font-size: 0.92rem; color: var(--muted); }
+    .hero-facts strong { display: block; font-size: 1.5rem; color: var(--ink); }
     .eyebrow { text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.8rem; color: var(--primary); font-weight: 700; margin-bottom: 12px; }
     h2 { font-size: clamp(1.7rem, 3.4vw, 2.4rem); letter-spacing: -0.01em; margin-bottom: 16px; }
-    .sub { color: var(--muted); max-width: 640px; margin-bottom: 48px; }
+    h3 { letter-spacing: -0.005em; }
+    .sub { color: var(--muted); max-width: 680px; margin-bottom: 48px; }
     .grid { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
     .card { background: var(--soft); border-radius: var(--radius); padding: 28px; }
     .card h3 { margin-bottom: 8px; font-size: 1.15rem; }
     .card p { color: var(--muted); font-size: 0.97rem; }
-    .price-card { background: #fff; border: 1px solid #e2e8f0; position: relative; }
+    .price-card { background: #fff; border: 1px solid var(--line); position: relative; display: flex; flex-direction: column; }
     .price-card.featured { border: 2px solid var(--primary); }
+    .price-card .btn { margin-top: auto; text-align: center; }
     .badge { position: absolute; top: -12px; left: 28px; background: var(--primary); color: #fff; font-size: 0.75rem; padding: 4px 12px; border-radius: 999px; font-weight: 600; }
     .price { font-size: 2.2rem; font-weight: 800; margin: 12px 0; }
     .price small { font-size: 0.95rem; color: var(--muted); font-weight: 500; }
@@ -46,14 +61,53 @@
     .step::before { counter-increment: step; content: counter(step); flex: 0 0 44px; height: 44px; border-radius: 50%; background: var(--primary); color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; }
     .step h3 { font-size: 1.1rem; margin-bottom: 4px; }
     .step p { color: var(--muted); }
-    .quote { font-size: 1.15rem; font-style: italic; }
-    .quote cite { display: block; margin-top: 16px; font-style: normal; font-size: 0.9rem; color: var(--muted); }
+    .commit { border-top: 3px solid var(--primary); }
+    .commit h3 { margin-bottom: 8px; }
+
+    /* Simulador de retorno */
+    .calc { display: grid; grid-template-columns: 1fr 1.25fr; gap: 32px; align-items: start; }
+    .panel { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; }
+    .panel h3 { font-size: 1.05rem; margin-bottom: 4px; }
+    .panel > p.hint { color: var(--muted); font-size: 0.9rem; margin-bottom: 20px; }
+    .field { display: grid; grid-template-columns: 1fr 110px; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid #f1f5f9; }
+    .field label { font-size: 0.95rem; }
+    .field small { display: block; color: var(--muted); font-size: 0.8rem; }
+    .field input, .field select { font: inherit; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px; width: 100%; text-align: right; }
+    .weights { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 16px; }
+    .weights label { font-size: 0.8rem; color: var(--muted); display: grid; gap: 4px; }
+    .weights input { font: inherit; padding: 8px; border: 1px solid #cbd5e1; border-radius: 8px; width: 100%; }
+    .kpis { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 24px; }
+    .kpi { background: var(--soft); border-radius: 12px; padding: 16px; }
+    .kpi span { display: block; font-size: 0.8rem; color: var(--muted); }
+    .kpi strong { font-size: 1.5rem; letter-spacing: -0.01em; }
+    .kpi.main { background: var(--primary); color: #fff; }
+    .kpi.main span { color: #dbeafe; }
+    .chart-title { font-size: 0.95rem; font-weight: 600; margin: 8px 0 4px; }
+    .chart-note { font-size: 0.8rem; color: var(--muted); margin-bottom: 12px; }
+    svg.chart { width: 100%; height: auto; display: block; }
+    table.summary { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin-top: 14px; }
+    table.summary th, table.summary td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); }
+    table.summary th { color: var(--muted); font-weight: 600; }
+    table.summary td.num, table.summary th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    .disclaimer { margin-top: 20px; font-size: 0.85rem; color: var(--muted); background: #fffbeb; border: 1px solid #fde68a; border-radius: 10px; padding: 14px; }
+    .method { margin-top: 32px; }
+    .method li { margin: 6px 0 6px 20px; color: var(--muted); font-size: 0.95rem; }
+
+    /* FAQ */
+    details { border-bottom: 1px solid var(--line); padding: 18px 0; }
+    details summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+    details summary::after { content: "+"; font-size: 1.3rem; color: var(--primary); }
+    details[open] summary::after { content: "–"; }
+    details p { color: var(--muted); margin-top: 10px; max-width: 760px; }
+
     form { display: grid; gap: 14px; max-width: 560px; }
     input, textarea, select { font: inherit; padding: 14px 16px; border: 1px solid #cbd5e1; border-radius: 10px; width: 100%; }
     textarea { min-height: 120px; }
     footer { background: var(--ink); color: #cbd5e1; padding: 40px 0; font-size: 0.9rem; }
     footer a { color: #fff; }
-    @media (max-width: 720px) { nav { display: none; } section { padding: 64px 0; } }
+    @media (max-width: 880px) { .calc { grid-template-columns: 1fr; } }
+    @media (max-width: 720px) { nav { display: none; } section { padding: 64px 0; } .hero { padding: 96px 0 64px; } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   </style>
 </head>
 <body>
@@ -61,24 +115,33 @@
 <header>
   <div class="wrap">
     <a class="logo" href="#">Web on Air Management. By AA.</a>
-    <nav>
+    <nav aria-label="Principal">
       <a href="#servicios">Servicios</a>
       <a href="#precios">Precios</a>
+      <a href="#retorno">Retorno</a>
       <a href="#proceso">Proceso</a>
+      <a href="#faq">Preguntas</a>
       <a href="#contacto">Contacto</a>
     </nav>
     <a class="btn" href="#contacto">Pedir propuesta</a>
   </div>
 </header>
 
+<main>
+
 <section class="hero">
   <div class="wrap">
     <p class="eyebrow">Para empresas que quieren crecer en internet</p>
     <h1>Tu web profesional, lista en semanas, pensada para captar clientes</h1>
-    <p class="lead">Web on Air Management. By AA. diseña y construye webs corporativas y tiendas para pymes, con un proceso claro, precios cerrados y un resultado que refleja tu marca.</p>
+    <p class="lead">Web on Air Management. By AA. diseña y construye webs corporativas y tiendas para pymes, con un proceso claro, precios cerrados y un simulador que te muestra el retorno con tus propias cifras.</p>
     <div style="display:flex; gap:12px; flex-wrap:wrap;">
       <a class="btn" href="#contacto">Solicitar propuesta gratis</a>
-      <a class="btn ghost" href="#servicios">Ver servicios</a>
+      <a class="btn ghost" href="#retorno">Simular mi retorno</a>
+    </div>
+    <div class="hero-facts" aria-label="Condiciones de trabajo">
+      <div><strong>499 €</strong>precio de partida, cerrado antes de empezar</div>
+      <div><strong>24 h</strong>respuesta a tu solicitud en días laborables</div>
+      <div><strong>2 rondas</strong>de revisiones de diseño incluidas</div>
     </div>
   </div>
 </section>
@@ -144,23 +207,157 @@
   </div>
 </section>
 
-<section id="proceso">
+<section id="retorno">
   <div class="wrap">
-    <p class="eyebrow">Proceso</p>
-    <h2>Cuatro pasos hasta tu web</h2>
-    <p class="sub">Un proceso claro, con revisiones en cada fase.</p>
-    <div class="steps">
-      <div class="step"><div><h3>Briefing</h3><p>Entendemos tu negocio, tu público y tus objetivos.</p></div></div>
-      <div class="step"><div><h3>Diseño</h3><p>Te enseñamos la propuesta visual antes de programar nada.</p></div></div>
-      <div class="step"><div><h3>Desarrollo</h3><p>Construimos, probamos y optimizamos en todos los dispositivos.</p></div></div>
-      <div class="step"><div><h3>Lanzamiento</h3><p>Publicamos, configuramos dominio y te formamos para editar.</p></div></div>
+    <p class="eyebrow">Retorno de la inversión</p>
+    <h2>Cuánto puede devolverte tu web, euro a euro</h2>
+    <p class="sub">Cambia los supuestos y mira cómo cambia el resultado. El cálculo usa tu propio número de visitas, tu tasa de conversión y el margen de tu negocio. Ninguna cifra de esta página es un resultado de clientes.</p>
+
+    <div class="calc">
+      <div class="panel">
+        <h3>Tus supuestos</h3>
+        <p class="hint">Valores de ejemplo. Sustitúyelos por tus datos reales de Analytics o de tu CRM.</p>
+
+        <div class="field">
+          <label for="pkg">Paquete<small>Precio de inversión inicial</small></label>
+          <select id="pkg">
+            <option value="499">Starter · 499 €</option>
+            <option value="1490" selected>Business · 1.490 €</option>
+            <option value="2999">Enterprise · 2.999 €</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="visits">Visitas mensuales<small>Usuarios que llegan a tu web</small></label>
+          <input id="visits" type="number" min="0" step="10" value="300">
+        </div>
+        <div class="field">
+          <label for="cr0">Conversión actual (%)<small>Contactos ÷ visitas hoy</small></label>
+          <input id="cr0" type="number" min="0" max="100" step="0.1" value="1">
+        </div>
+        <div class="field">
+          <label for="cr1">Conversión con web nueva (%)<small>Tu objetivo realista</small></label>
+          <input id="cr1" type="number" min="0" max="100" step="0.1" value="1.5">
+        </div>
+        <div class="field">
+          <label for="ticket">Valor medio por cliente (€)<small>Ingreso de una venta o contrato</small></label>
+          <input id="ticket" type="number" min="0" step="10" value="600">
+        </div>
+        <div class="field">
+          <label for="margin">Margen de beneficio (%)<small>Lo que te queda tras costes directos</small></label>
+          <input id="margin" type="number" min="0" max="100" step="1" value="40">
+        </div>
+        <div class="field">
+          <label for="maint">Mantenimiento mensual (€)<small>Hosting, dominio y soporte, si aplica</small></label>
+          <input id="maint" type="number" min="0" step="5" value="0">
+        </div>
+        <div class="field">
+          <label for="months">Periodo de análisis (meses)<small>Horizonte para medir el retorno</small></label>
+          <input id="months" type="number" min="1" max="60" step="1" value="24">
+        </div>
+
+        <div class="weights" role="group" aria-label="Peso de cada escenario">
+          <label>Peso pesimista (%)<input id="wp" type="number" min="0" max="100" value="25"></label>
+          <label>Peso base (%)<input id="wb" type="number" min="0" max="100" value="50"></label>
+          <label>Peso optimista (%)<input id="wo" type="number" min="0" max="100" value="25"></label>
+        </div>
+      </div>
+
+      <div class="panel" aria-live="polite">
+        <div class="kpis">
+          <div class="kpi main"><span>Media ponderada: € devueltos por cada € invertido</span><strong id="kEur">–</strong></div>
+          <div class="kpi"><span>Retorno medio ponderado (ROI)</span><strong id="kRoi">–</strong></div>
+          <div class="kpi"><span>Beneficio bruto, escenario base</span><strong id="kGross">–</strong></div>
+          <div class="kpi"><span>Mes de recuperación, escenario base</span><strong id="kPayback">–</strong></div>
+        </div>
+
+        <p class="chart-title">Retorno por escenario</p>
+        <p class="chart-note">€ devueltos por cada € invertido. La línea discontinua marca la media ponderada. Por encima de 1 € recuperas la inversión.</p>
+        <svg class="chart" id="barChart" viewBox="0 0 560 260" role="img" aria-labelledby="barTitle barDesc">
+          <title id="barTitle">Retorno por escenario</title>
+          <desc id="barDesc">Barras con el retorno en euros por cada euro invertido para los escenarios pesimista, base y optimista, y la media ponderada.</desc>
+        </svg>
+
+        <p class="chart-title" style="margin-top:20px;">Beneficio acumulado frente a inversión (escenario base)</p>
+        <p class="chart-note">Área verde: beneficio neto acumulado (bruto menos mantenimiento). La línea discontinua es el precio del paquete.</p>
+        <svg class="chart" id="lineChart" viewBox="0 0 560 240" role="img" aria-labelledby="lineTitle lineDesc">
+          <title id="lineTitle">Beneficio acumulado frente a inversión</title>
+          <desc id="lineDesc">Evolución mensual del beneficio bruto acumulado del escenario base frente a la inversión total.</desc>
+        </svg>
+
+        <table class="summary" id="summary">
+          <caption style="text-align:left; font-weight:600; margin-bottom:6px;">Detalle por escenario</caption>
+          <thead><tr><th>Escenario</th><th class="num">Peso</th><th class="num">Clientes/mes</th><th class="num">€ por € invertido</th><th class="num">ROI</th></tr></thead>
+          <tbody></tbody>
+        </table>
+
+        <div class="disclaimer">
+          <strong>Cómo leer este cálculo.</strong> Es una simulación con supuestos que tú controlas, no una promesa ni datos de clientes. El resultado depende de tu tráfico, de la oferta y de la calidad de los contactos. Los pesos de cada escenario también son supuestos: la media ponderada es la suma de cada ROI multiplicado por su peso, dividida entre la suma de pesos.
+        </div>
+      </div>
+    </div>
+
+    <div class="method">
+      <h3 style="margin-bottom:8px;">Método y fórmulas</h3>
+      <ul>
+        <li>Clientes incrementales al mes = visitas × (conversión con web nueva − conversión actual) ÷ 100.</li>
+        <li>Beneficio bruto mensual = clientes incrementales × valor medio × margen ÷ 100.</li>
+        <li>Inversión total = precio del paquete + mantenimiento × meses.</li>
+        <li>ROI (%) = (beneficio bruto − inversión) ÷ inversión × 100. Equivale a restar 1 al cociente "€ por € invertido".</li>
+        <li>Escenarios: pesimista = la mitad del aumento de conversión; base = aumento previsto; optimista = 1,5 veces el aumento previsto.</li>
+        <li>Media ponderada = Σ (resultado de cada escenario × peso) ÷ Σ pesos. Los pesos se normalizan aunque no sumen 100.</li>
+      </ul>
     </div>
   </div>
 </section>
 
-<section style="background: var(--soft);">
+<section id="proceso" style="background: var(--soft);">
   <div class="wrap">
-    <p class="quote">"[TESTIMONIO DEL CLIENTE]"<cite>[Nombre], [cargo] en [empresa]</cite></p>
+    <p class="eyebrow">Proceso</p>
+    <h2>Cuatro pasos hasta tu web</h2>
+    <p class="sub">Un proceso claro, con tu aprobación en cada fase.</p>
+    <div class="steps">
+      <div class="step"><div><h3>Briefing</h3><p>Entendemos tu negocio, tu público y tus objetivos. Definimos qué medir desde el primer día.</p></div></div>
+      <div class="step"><div><h3>Diseño</h3><p>Te enseñamos la propuesta visual antes de programar nada. Dos rondas de revisiones incluidas.</p></div></div>
+      <div class="step"><div><h3>Desarrollo</h3><p>Construimos, probamos y optimizamos en todos los dispositivos, con velocidad y accesibilidad como requisitos.</p></div></div>
+      <div class="step"><div><h3>Lanzamiento</h3><p>Publicamos, configuramos dominio y analítica, y te formamos para editar tu web sin depender de nadie.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Compromisos</p>
+    <h2>Lo que te garantizamos por escrito</h2>
+    <p class="sub">Condiciones que aparecen en la propuesta antes de firmar, sin letra pequeña.</p>
+    <div class="grid">
+      <div class="card commit"><h3>Precio cerrado</h3><p>El presupuesto no cambia salvo que tú amplíes el alcance, y en ese caso lo aprobamos antes.</p></div>
+      <div class="card commit"><h3>Tú apruebas cada paso</h3><p>Nada se programa ni se publica sin tu visto bueno sobre diseño y contenidos.</p></div>
+      <div class="card commit"><h3>Tu web, tuya</h3><p>Dominio, contenidos y accesos quedan a tu nombre. Puedes llevarte la web cuando quieras.</p></div>
+      <div class="card commit"><h3>Medición desde el día 1</h3><p>Configuramos formularios y eventos de contacto para que sepas cuántas consultas llegan.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="background: var(--soft);">
+  <div class="wrap" style="max-width: 860px;">
+    <p class="eyebrow">Preguntas frecuentes</p>
+    <h2 style="margin-bottom: 24px;">Antes de pedir propuesta</h2>
+    <details>
+      <summary>¿Cuánto tarda una web?</summary>
+      <p>Un proyecto Starter suele estar listo en unas semanas. Los Business y Enterprise dependen del número de páginas e integraciones, y te damos la fecha en la propuesta.</p>
+    </details>
+    <details>
+      <summary>¿Qué pasa si el precio cambia durante el proyecto?</summary>
+      <p>No cambia. Si pides algo fuera del alcance acordado, te presentamos el coste adicional y solo lo hacemos con tu aprobación por escrito.</p>
+    </details>
+    <details>
+      <summary>¿Cómo sé si la web me está trayendo clientes?</summary>
+      <p>Configuramos el formulario y los eventos de contacto desde el lanzamiento. Con ese dato y tu tasa de conversión real, puedes actualizar el simulador de esta página con tus cifras.</p>
+    </details>
+    <details>
+      <summary>¿Puedo editar la web yo mismo?</summary>
+      <p>Sí. Te formamos para cambiar textos, imágenes y productos sin conocimientos técnicos.</p>
+    </details>
   </div>
 </section>
 
@@ -170,20 +367,23 @@
     <h2>Pide tu propuesta</h2>
     <p class="sub">Respondemos en menos de 24 horas laborables.</p>
     <form action="#" method="post">
-      <input type="text" name="nombre" placeholder="Nombre" required>
-      <input type="text" name="empresa" placeholder="Empresa">
-      <input type="email" name="email" placeholder="Email" required>
-      <select name="paquete">
+      <label class="sr-only" for="f-nombre" style="position:absolute;left:-9999px;">Nombre</label>
+      <input id="f-nombre" type="text" name="nombre" placeholder="Nombre" required autocomplete="name">
+      <input type="text" name="empresa" placeholder="Empresa" autocomplete="organization" aria-label="Empresa">
+      <input type="email" name="email" placeholder="Email" required autocomplete="email" aria-label="Email">
+      <select name="paquete" aria-label="Paquete de interés">
         <option>Starter</option>
         <option>Business</option>
         <option>Enterprise</option>
         <option>No lo sé</option>
       </select>
-      <textarea name="mensaje" placeholder="Cuéntanos qué necesitas"></textarea>
+      <textarea name="mensaje" placeholder="Cuéntanos qué necesitas" aria-label="Mensaje"></textarea>
       <button class="btn" type="submit">Enviar solicitud</button>
     </form>
   </div>
 </section>
+
+</main>
 
 <footer>
   <div class="wrap">
@@ -191,5 +391,162 @@
   </div>
 </footer>
 
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var fmt = new Intl.NumberFormat('es-ES', { maximumFractionDigits: 0 });
+  var fmt2 = new Intl.NumberFormat('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  var fmtPct = new Intl.NumberFormat('es-ES', { maximumFractionDigits: 0 });
+  var NS = 'http://www.w3.org/2000/svg';
+
+  function num(id) { var v = parseFloat($(id).value); return isNaN(v) || v < 0 ? 0 : v; }
+
+  // Escenarios: multiplicador sobre el aumento de conversión previsto.
+  var SCEN = [
+    { key: 'Pesimista', mult: 0.5, wid: 'wp' },
+    { key: 'Base', mult: 1, wid: 'wb' },
+    { key: 'Optimista', mult: 1.5, wid: 'wo' }
+  ];
+
+  function svgEl(tag, attrs, text) {
+    var el = document.createElementNS(NS, tag);
+    for (var k in attrs) el.setAttribute(k, attrs[k]);
+    if (text != null) el.textContent = text;
+    return el;
+  }
+
+  function clearSvg(svg) {
+    Array.prototype.slice.call(svg.children).forEach(function (c) {
+      if (c.tagName.toLowerCase() !== 'title' && c.tagName.toLowerCase() !== 'desc') svg.removeChild(c);
+    });
+  }
+
+  function compute() {
+    var inv0 = num('pkg'), visits = num('visits'), cr0 = num('cr0'), cr1 = num('cr1'),
+        ticket = num('ticket'), margin = num('margin') / 100, maint = num('maint'),
+        months = Math.max(1, Math.round(num('months')));
+    var invest = inv0 + maint * months;
+    var uplift = cr1 - cr0;
+
+    var weightSum = 0;
+    SCEN.forEach(function (s) { s.w = num(s.wid); weightSum += s.w; });
+
+    SCEN.forEach(function (s) {
+      s.clients = visits * (uplift * s.mult) / 100;          // clientes incrementales / mes
+      s.grossMonth = s.clients * ticket * margin;            // beneficio bruto / mes
+      s.gross = s.grossMonth * months;                       // beneficio bruto periodo
+      s.eur = invest > 0 ? s.gross / invest : 0;             // € devueltos por € invertido
+      s.roi = (s.eur - 1) * 100;                             // ROI %
+    });
+
+    var wEur = 0, wRoi = 0, wClients = 0;
+    SCEN.forEach(function (s) {
+      var p = weightSum > 0 ? s.w / weightSum : 0;
+      s.p = p;
+      wEur += p * s.eur; wRoi += p * s.roi; wClients += p * s.clients;
+    });
+
+    var base = SCEN[1];
+    // Recuperación: mes en que el beneficio neto (bruto − mantenimiento) acumulado iguala el precio del paquete.
+    var net = base.grossMonth - maint;
+    var payback = net > 0 ? Math.ceil(inv0 / net) : null;
+
+    return { invest: invest, inv0: inv0, net: net, months: months, wEur: wEur, wRoi: wRoi, wClients: wClients,
+             base: base, payback: payback, paybackOver: payback !== null && payback > months };
+  }
+
+  function drawBars(r) {
+    var svg = $('barChart'); clearSvg(svg);
+    var W = 560, H = 260, pad = { l: 48, r: 16, t: 16, b: 44 };
+    var items = SCEN.map(function (s) { return { label: s.key, v: s.eur }; });
+    items.push({ label: 'Media ponderada', v: r.wEur, avg: true });
+    var maxV = Math.max(1.5, Math.max.apply(null, items.map(function (i) { return i.v; })) * 1.15);
+    var y = function (v) { return H - pad.b - (v / maxV) * (H - pad.t - pad.b); };
+    // Ejes y rejilla
+    var step = maxV <= 2 ? 0.5 : (maxV <= 5 ? 1 : Math.ceil(maxV / 5));
+    for (var g = 0; g <= maxV + 1e-9; g += step) {
+      svg.appendChild(svgEl('line', { x1: pad.l, x2: W - pad.r, y1: y(g), y2: y(g), stroke: '#e2e8f0' }));
+      svg.appendChild(svgEl('text', { x: pad.l - 8, y: y(g) + 4, 'text-anchor': 'end', 'font-size': 11, fill: '#64748b' }, fmtPct.format(g) + ' €'));
+    }
+    var slot = (W - pad.l - pad.r) / items.length, bw = slot * 0.5;
+    items.forEach(function (it, i) {
+      var x = pad.l + i * slot + (slot - bw) / 2;
+      var h = H - pad.b - y(Math.max(it.v, 0));
+      svg.appendChild(svgEl('rect', { x: x, y: y(Math.max(it.v, 0)), width: bw, height: Math.max(h, 0), rx: 6,
+        fill: it.avg ? '#0f172a' : (i === 1 ? '#1d4ed8' : '#93c5fd') }));
+      svg.appendChild(svgEl('text', { x: x + bw / 2, y: y(Math.max(it.v, 0)) - 6, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: '#0f172a' }, fmt2.format(it.v) + ' €'));
+      svg.appendChild(svgEl('text', { x: x + bw / 2, y: H - pad.b + 18, 'text-anchor': 'middle', 'font-size': 12, fill: '#334155' }, it.label));
+    });
+    // Línea de la media ponderada
+    svg.appendChild(svgEl('line', { x1: pad.l, x2: W - pad.r, y1: y(r.wEur), y2: y(r.wEur), stroke: '#0f172a', 'stroke-dasharray': '5 4', 'stroke-width': 1.5 }));
+    svg.appendChild(svgEl('line', { x1: pad.l, x2: W - pad.r, y1: y(1), y2: y(1), stroke: '#b45309', 'stroke-width': 1 }));
+    svg.appendChild(svgEl('text', { x: pad.l + 4, y: y(1) - 4, 'text-anchor': 'start', 'font-size': 11, fill: '#b45309' }, 'Equilibrio: 1 €'));
+  }
+
+  function drawLine(r) {
+    var svg = $('lineChart'); clearSvg(svg);
+    var W = 560, H = 240, pad = { l: 56, r: 16, t: 16, b: 32 };
+    var n = r.months, series = [], cum = 0;
+    for (var m = 0; m <= n; m++) { series.push(cum); cum += r.net; }
+    var maxV = Math.max(r.inv0, series[series.length - 1]) * 1.1 || 1;
+    var x = function (m) { return pad.l + (m / n) * (W - pad.l - pad.r); };
+    var y = function (v) { return H - pad.b - (v / maxV) * (H - pad.t - pad.b); };
+    for (var i = 0; i <= 4; i++) {
+      var v = (maxV / 4) * i;
+      svg.appendChild(svgEl('line', { x1: pad.l, x2: W - pad.r, y1: y(v), y2: y(v), stroke: '#e2e8f0' }));
+      svg.appendChild(svgEl('text', { x: pad.l - 8, y: y(v) + 4, 'text-anchor': 'end', 'font-size': 11, fill: '#64748b' }, fmt.format(v) + ' €'));
+    }
+    var ticks = n <= 12 ? 1 : (n <= 24 ? 3 : 6);
+    for (var t = 0; t <= n; t += ticks) {
+      var anchor = t === 0 ? 'start' : (t >= n ? 'end' : 'middle');
+      svg.appendChild(svgEl('text', { x: x(t), y: H - pad.b + 18, 'text-anchor': anchor, 'font-size': 11, fill: '#64748b' }, 'Mes ' + t));
+    }
+    var pts = series.map(function (v, m) { return x(m) + ',' + y(v); }).join(' ');
+    svg.appendChild(svgEl('polygon', { points: pad.l + ',' + y(0) + ' ' + pts + ' ' + x(n) + ',' + y(0), fill: '#dcfce7', opacity: 0.8 }));
+    svg.appendChild(svgEl('polyline', { points: pts, fill: 'none', stroke: '#15803d', 'stroke-width': 2.5, 'stroke-linejoin': 'round' }));
+    svg.appendChild(svgEl('line', { x1: pad.l, x2: W - pad.r, y1: y(r.inv0), y2: y(r.inv0), stroke: '#64748b', 'stroke-dasharray': '6 4' }));
+    svg.appendChild(svgEl('text', { x: W - pad.r, y: y(r.inv0) - 6, 'text-anchor': 'end', 'font-size': 11, fill: '#475569' }, 'Precio del paquete: ' + fmt.format(r.inv0) + ' €'));
+    if (r.payback !== null && r.payback <= n && r.payback < series.length) {
+      var px = x(r.payback), py = y(series[r.payback]);
+      svg.appendChild(svgEl('circle', { cx: px, cy: py, r: 5, fill: '#15803d', stroke: '#fff', 'stroke-width': 2 }));
+      svg.appendChild(svgEl('text', { x: px, y: py - 10, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 700, fill: '#15803d' }, 'Mes ' + r.payback));
+    }
+  }
+
+  function render() {
+    var r = compute();
+    $('kEur').textContent = fmt2.format(r.wEur) + ' €';
+    $('kRoi').textContent = fmt.format(r.wRoi) + ' %';
+    $('kGross').textContent = fmt.format(r.base.gross) + ' €';
+    $('kPayback').textContent = r.payback === null ? 'No se recupera' :
+      (r.paybackOver ? 'Después del mes ' + r.months : 'Mes ' + r.payback);
+
+    var tbody = document.querySelector('#summary tbody');
+    tbody.innerHTML = '';
+    SCEN.forEach(function (s) {
+      var tr = document.createElement('tr');
+      tr.innerHTML = '<td>' + s.key + '</td>' +
+        '<td class="num">' + fmt.format(s.p * 100) + ' %</td>' +
+        '<td class="num">' + fmt2.format(s.clients) + '</td>' +
+        '<td class="num">' + fmt2.format(s.eur) + ' €</td>' +
+        '<td class="num">' + fmt.format(s.roi) + ' %</td>';
+      tbody.appendChild(tr);
+    });
+    var tr = document.createElement('tr');
+    tr.innerHTML = '<td><strong>Media ponderada</strong></td><td class="num">100 %</td>' +
+      '<td class="num">' + fmt2.format(r.wClients) + '</td>' +
+      '<td class="num"><strong>' + fmt2.format(r.wEur) + ' €</strong></td>' +
+      '<td class="num"><strong>' + fmt.format(r.wRoi) + ' %</strong></td>';
+    tbody.appendChild(tr);
+
+    drawBars(r);
+    drawLine(r);
+  }
+
+  ['pkg', 'visits', 'cr0', 'cr1', 'ticket', 'margin', 'maint', 'months', 'wp', 'wb', 'wo']
+    .forEach(function (id) { $(id).addEventListener('input', render); $(id).addEventListener('change', render); });
+  render();
+})();
+</script>
 </body>
 </html>

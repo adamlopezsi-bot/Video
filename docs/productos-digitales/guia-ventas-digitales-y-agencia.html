@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Webinar: Captación de clientes y gestión de leads – Air Web Management</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: #e2e8f0; color: #0f172a; line-height: 1.6; }
+  .page { width: 210mm; min-height: 297mm; margin: 24px auto; background: #fff; padding: 22mm 20mm; box-shadow: 0 4px 20px rgba(0,0,0,.08); position: relative; page-break-after: always; }
+  .page:last-child { page-break-after: auto; }
+  .eyebrow { color: #1d4ed8; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; font-size: .75rem; margin: 0 0 8px; }
+  h1 { font-size: 2.3rem; line-height: 1.1; margin: 0 0 14px; letter-spacing: -.01em; }
+  h2 { font-size: 1.6rem; line-height: 1.2; margin: 0 0 12px; }
+  h3 { font-size: 1.05rem; margin: 18px 0 6px; }
+  p, li { font-size: .98rem; }
+  .lead { font-size: 1.1rem; color: #334155; }
+  .cover { background: #0f172a; color: #f8fafc; display: flex; flex-direction: column; justify-content: space-between; }
+  .cover .eyebrow { color: #93c5fd; }
+  .cover h1 { font-size: 2.8rem; }
+  .cover p { color: #cbd5e1; }
+  .box { background: #f1f5f9; border-radius: 10px; padding: 14px 16px; margin: 14px 0; }
+  .box.warn { background: #fffbeb; border: 1px solid #fde68a; }
+  .box strong { color: #0f172a; }
+  .funnel { margin: 16px 0; }
+  .stage { background: #1d4ed8; color: #fff; text-align: center; padding: 10px; margin: 0 auto 6px; border-radius: 8px; font-weight: 600; }
+  .stage small { display: block; font-weight: 400; opacity: .85; font-size: .8rem; }
+  table { width: 100%; border-collapse: collapse; font-size: .92rem; margin: 10px 0; }
+  th, td { text-align: left; padding: 8px 8px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+  th { color: #475569; font-weight: 600; background: #f8fafc; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .src { font-size: .8rem; color: #475569; }
+  .footer { position: absolute; bottom: 10mm; left: 20mm; right: 20mm; font-size: .75rem; color: #64748b; display: flex; justify-content: space-between; }
+  ol li, ul li { margin-bottom: 6px; }
+  @media print { body { background: #fff; } .page { margin: 0; box-shadow: none; } }
+  @media (max-width: 800px) { .page { width: 100%; min-height: auto; padding: 24px 18px 56px; } h1 { font-size: 1.8rem; } .cover h1 { font-size: 2rem; } .footer { position: static; margin-top: 24px; } }
+</style>
+<section class="page cover">
+  <div>
+    <p class="eyebrow">Guía completa · Air Web Management</p>
+    <h1>Ventas digitales y gestión de una empresa de páginas web</h1>
+    <p class="lead" style="color:#e2e8f0;font-size:1.2rem">De la captación al cobro: cómo vender servicios y productos digitales, y cómo organizar un negocio de webs que crezca sin perder el control.</p>
+  </div>
+  <div>
+    <p>Documento divulgativo · 71 páginas · Para pymes, autónomos y agencias pequeñas.</p>
+    <p class="src" style="color:#94a3b8">Las cifras son orientativas y se citan con su fuente. Los ejemplos numéricos son hipotéticos. Verifica cualquier dato antes de tomar decisiones financieras, fiscales o legales.</p>
+  </div>
+</section>
+
+<section class="page">
+  <p class="eyebrow">Índice</p>
+  <h2>Cómo está organizada la guía</h2>
+  <table>
+    <tr><th>Parte</th><th>Tema</th><th class="num">Páginas</th></tr>
+    <tr><td>1</td><td>Mercado digital y modelos de negocio</td><td class="num">3–12</td></tr>
+    <tr><td>2</td><td>Captación de clientes y canales</td><td class="num">13–22</td></tr>
+    <tr><td>3</td><td>Gestión de leads y CRM</td><td class="num">23–32</td></tr>
+    <tr><td>4</td><td>Ventas consultivas y cierre</td><td class="num">33–42</td></tr>
+    <tr><td>5</td><td>Productos digitales: crear, vender y entregar</td><td class="num">43–52</td></tr>
+    <tr><td>6</td><td>Gestión de una agencia de páginas web</td><td class="num">53–62</td></tr>
+    <tr><td>7</td><td>Finanzas, equipo y escalado</td><td class="num">63–70</td></tr>
+  </table>
+  <h3>Cómo leer esta guía</h3>
+  <p>Cada parte mezcla conceptos, procesos y ejemplos. Puedes leerla de principio a fin o ir directamente a la parte que resuelve tu problema de esta semana. Al final hay un plan de 90 días, un glosario y las fuentes.</p>
+  <div class="footer"><span>Ventas digitales y gestión de una agencia web</span><span>2</span></div>
+</section>
+
+<section class="page">
+  <p class="eyebrow">Parte 1 · Mercado digital</p>
+  <h2>Por qué vender digital hoy es distinto</h2>
+  <p class="lead">Antes, vender servicios de web significaba conseguir reuniones y cobrar un proyecto. Hoy una parte del valor puede salir de productos, suscripciones y conocimiento empaquetado que se vende sin estar presente en cada venta.</p>
+  <p>Eso no elimina los servicios. Cambia el orden de prioridades: un negocio sólido combina un servicio que genera caja con productos que escalan. Un proyecto de web da ingresos hoy; una plantilla, un curso o un simulador pueden venderse muchas veces sin añadir horas.</p>
+  <h3>Las cuatro formas más comunes de vender online</h3>
+  <table>
+    <tr><th>Modelo</th><th>Cómo cobra</th><th>Ventaja</th><th>Límite</th></tr>
+    <tr><td>Servicio a medida</td><td>Proyecto o cuota mensual</td><td>Caja rápida y clara</td><td>Escala con tu tiempo</td></tr>
+    <tr><td>Producto digital</td><td>Pago único por archivo o acceso</td><td>Margen alto, sin entrega manual</td><td>Hay que vender cada copia</td></tr>
+    <tr><td>Suscripción</td><td>Pago recurrente</td><td>Ingresos predecibles</td><td>Exige retener clientes</td></tr>
+    <tr><td>Formación o consultoría</td><td>Webinars, cursos, sesiones</td><td>Autoridad y captación</td><td>Riesgo de depender de ti</td></tr>
+  </table>
+  <div class="box"><strong>Idea clave:</strong> el servicio financia la captación, la captación alimenta el producto y el producto aporta margen. Si un eslabón falla, el resto se resiente.</div>
+  <div class="footer"><span>Ventas digitales y gestión de una agencia web</span><span>4</span></div>
+</section>
+
+<section class="page">
+  <p class="eyebrow">Parte 1 · Mercado digital</p>
+  <h2>Quién compra webs y por qué</h2>
+  <p class="lead">Un cliente de páginas web rara vez compra "una web". Compra más visitas, más credibilidad o menos tiempo perdido. Entender el motivo cambia todo el discurso de venta.</p>
+  <h3>Tres motivos habituales</h3>
+  <ul>
+    <li><strong>Captar clientes:</strong> quiere que la web genere contactos o ventas. Habla en números: leads, citas, pedidos.</li>
+    <li><strong>Tener credibilidad:</strong> quiere parecer serio ante clientes y proveedores. Habla de imagen, confianza y claridad.</li>
+    <li><strong>Quitarse un problema de encima:</strong> no sabe qué hacer y teme equivocarse. Habla de proceso, plazos y acompañamiento.</li>
+  </ul>
+  <h3>Ejemplo práctico</h3>
+  <p>Una peluquería que recibe pocas reservas online no necesita "una web bonita". Necesita una página que muestre precios, permita reservar en dos clics y responda a las tres dudas más frecuentes. Esa diferencia es la que justifica pagar más.</p>
+  <div class="box warn"><strong>Advertencia:</strong> si vendes solo por diseño, competirás en precio contra cualquiera con una plantilla. Vende resultados o tiempo ahorrado, y el diseño se convierte en parte del servicio.</div>
+  <div class="footer"><span>Ventas digitales y gestión de una agencia web</span><span>5</span></div>
+</section>
+
+<section class="page">
+  <p class="eyebrow">Parte 1 · Mercado digital</p>
+  <h2>Propuesta de valor: qué prometes y qué demuestras</h2>
+  <p class="lead">Una propuesta de valor responde a una pregunta: "¿por qué yo y no otro?". Tiene tres partes: a quién ayudas, qué problema resuelves y cómo lo demuestras.</p>
+  <h3>Plantilla para escribirla</h3>
+  <div class="box"><strong>Ayudo a</strong> [tipo de cliente concreto] <strong>a</strong> [resultado medible] <strong>sin</strong> [dolor o coste habitual], <strong>con</strong> [método o garantía].</div>
+  <h3>Ejemplo</h3>
+  <p>"Ayudo a fisioterapeutas autónomos a recibir citas online sin contratar a nadie, con una web lista en 15 días y un formulario que se conecta a su agenda."</p>
+  <h3>Pruebas que la respaldan</h3>
+  <ul>
+    <li>Casos reales con datos antes y después, con permiso del cliente.</li>
+    <li>Un proceso visible: qué pasa en cada semana del proyecto.</li>
+    <li>Garantías concretas: número de revisiones, plazos, qué ocurre si se incumplen.</li>
+  </ul>
+  <div class="footer"><span>Ventas digitales y gestión de una agencia web</span><span>6</span></div>
+</section>
+
+<section class="page">
+  <p class="eyebrow">Parte 1 · Mercado digital</p>
+  <h2>Posicionamiento: ser el experto de algo concreto</h2>
+  <p class="lead">Un negocio pequeño compite mejor siendo específico. "Webs para todos" es difícil de recordar; "webs para clínicas dentales de barrio" lo es.</p>
+  <h3>Tres preguntas para elegir nicho</h3>
+  <ol>
+    <li>¿Conozco su vocabulario y sus problemas?</li>
+    <li>¿Tienen dinero para pagar un servicio así?</li>
+    <li>¿Puedo encontrarlos de forma repetible (asociaciones, redes, directorios)?</li>
+  </ol>
+  <h3>Qué cambia cuando te especializas</h3>
+  <ul>
+    <li>La captación es más barata porque tu mensaje encaja con quien lo lee.</li>
+    <li>Puedes reutilizar plantillas, procesos y casos, lo que mejora el margen.</li>
+    <li>Tus precios se justifican con más facilidad, porque conoces el valor que generan.</li>
+  </ul>
+  <div class="box"><strong>Ejercicio:</strong> escribe tres nichos posibles y, para cada uno, cinco problemas que tu servicio resuelve. Elige el nicho donde los cinco problemas sean los que más te interesan.</div>
+  <div class="footer"><span>Ventas digitales y gestión de una agencia web</span><span>7</span></div>
+</section>
+
+<section class="page">
+  <p class="eyebrow">Parte 1 · Mercado digital</p>
+  <h2>El ciclo del cliente: de desconocido a recomendador</h2>
+  <p class="lead">Un cliente pasa por varias fases. Cada una necesita un mensaje y una acción distintos. Si los confundes, pierdes oportunidades.</p>
+  <table>
+    <tr><th>Fase</th><th>Qué necesita saber</th><th>Qué le ofreces</th></tr>
+    <tr><td>Desconocido</td><td>Que existes y que sabes de su problema</td><td>Contenido útil y gratuito</td></tr>
+    <tr><td>Interesado</td><td>Cómo lo resuelves</td><td>Oferta-imán o diagnóstico</td></tr>
+    <tr><td>Evaluando</td><td>Si eres de fiar y cuánto cuesta</td><td>Casos, propuesta, precios claros</td></tr>
+    <tr><td>Cliente</td><td>Que el proceso es ordenado</td><td>Seguimiento y entregables a tiempo</td></tr>
+    <tr><td>Recomendador</td><td>Que puede hablar bien de ti</td><td>Programa de referidos</td></tr>
+  </table>
+  <p>La fase de recomendación es la más barata de todas. Un cliente satisfecho que recomienda ahorra la mayor parte del coste de captación de su sector.</p>
+  <div class="footer"><span>Ventas digitales y gestión de una agencia web</span><span>8</span></div>
+</section>
+
+<section class="page">
+  <p class="eyebrow">Parte 1 · Mercado digital</p>
+  <h2>Competencia: qué hacen los demás y qué puedes hacer distinto</h2>
+  <p class="lead">Mirar a la competencia no es copiarla. Es entender qué esperan los clientes y dónde hay huecos.</p>
+  <h3>Un método sencillo de análisis</h3>
+  <ol>
+    <li>Elige cinco competidores que vendan a tu mismo nicho.</li>
+    <li>Anota su oferta, sus precios publicados y cómo piden el contacto.</li>
+    <li>Busca lo que ninguno ofrece: un plazo más corto, un proceso más claro, una garantía.</li>
+    <li>Decide en qué vas a ser distinto y compruébalo con tus primeros clientes.</li>
+  </ol>
+  <div class="box warn"><strong>Cuidado:</strong> no copies textos, imágenes ni casos de otros. Además de ser un problema legal, destruye la confianza si el cliente lo descubre.</div>
+  <h3>Dónde suele haber huecos</h3>
+  <ul>
+    <li>Precios poco claros o "a consultar".</li>
+    <li>Procesos que no se explican.</li>
+    <li>Web sin soporte después del lanzamiento.</li>
+  </ul>
+  <div class="footer"><span>Ventas digitales y gestión de una agencia web</span><span>9</span></div>
+</section>
+
+<section class="page">
+  <p class="eyebrow">Parte 1 · Mercado digital</p>
+  <h2>Resumen de la parte 1 y decisiones iniciales</h2>
+  <p class="lead">Antes de captar a nadie, define cinco decisiones. Son la base de todo lo demás.</p>
+  <table>
+    <tr><th>Decisión</th><th>Pregunta que responde</th></tr>
+    <tr><td>Modelo</td><td>¿Vendo servicio, producto o los dos?</td></tr>
+    <tr><td>Nicho</td><td>¿A quién le hablo exactamente?</td></tr>
+    <tr><td>Propuesta</td><td>¿Qué resultado prometo y cómo lo pruebo?</td></tr>
+    <tr><td>Precio</td><td>¿Cuánto cobro y por qué?</td></tr>
+    <tr><td>Canal</td><td>¿Dónde encuentro a esas personas?</td></tr>
+  </table>
+  <div class="box"><strong>Siguiente paso:</strong> la parte 2 trata de cómo captar, una vez que ya sabes a quién y para qué.</div>
+  <div class="footer"><span>Ventas digitales y gestión de una agencia web</span><span>10</span></div>
+</section>
+<section class="page">
+  <p class="eyebrow">Parte 2 · Captación</p>
+  <h2>Captar: del desconocido al primer contacto</h2>
+  <p class="lead">Captar es hacer que alguien con un problema real te dé sus datos o inicie una conversación contigo. Todo lo demás depende de esa primera entrada.</p>
+  <p>Una captación eficaz tiene tres niveles: atraer atención (visibilidad), convertir esa atención en interés (una oferta concreta) y convertir el interés en contacto (un punto de entrada claro). Si falla uno, el resto no compensa.</p>
+  <h3>Errores habituales al empezar</h3>
+  <ul>
+    <li>Intentar estar en todos los canales a la vez, sin medir ninguno.</li>
+    <li>Publicar contenido general que no responde a ninguna pregunta de cliente.</li>
+    <li>Pedir la reunión antes de haber aportado algo de valor.</li>
+  </ul>
+  <div class="footer"><span>Ventas digitales y gestión de una agencia web</span><span>11</span></div>
+</section>
+
+<section class="page">
+  <p class="eyebrow">Parte 2 · Captación</p>
+  <h2>La oferta-imán: qué regalar para atraer a quien compra</h2>
+  <p class="lead">Una oferta-imán es un recurso útil que resuelve un problema pequeño y deja ver cómo trabajas. Su función no es ser gratuita, sino ser el primer paso natural hacia el servicio.</p>
+  <h3>Criterios para una buena oferta-imán</h3>
+  <ol>
+    <li><strong>Específica:</strong> resuelve una sola duda concreta ("cómo preparar tu web para Google Business").</li>
+    <li><strong>Rápida:</strong> se consume en menos de 15 minutos o se usa en menos de una hora.</li>
+    <li><strong>Demostrativa:</strong> muestra tu método, no solo teoría.</li>
+    <li><strong>Conectada:</strong> el siguiente paso lógico es tu servicio.</li>
+  </ol>
+  <h3>Ejemplos según el negocio</h3>
+  <table>
+    <tr><th>Negocio</th><th>Oferta-imán</th></tr>
+    <tr><td>Web para clínicas</td><td>Checklist de 10 puntos para revisar la web de una clínica</td></tr>
+    <tr><td>Tienda online</td><td>Plantilla de fichas de producto optimizadas</td></tr>
+    <tr><td>Consultoría CRM</td><td>Calculadora de retorno con cinco datos</td></tr>
+  </table>
+  <div class="footer"><span>Ventas digitales y gestión de una agencia web</span><span>12</span></div>
+</section>
+
+<section class="page">
+  <p class="eyebrow">Parte 2 · Captación</p>
+  <h2>Canales: dónde aparece tu oferta</h2>
+  <p class="lead">Un canal es un lugar donde tu cliente ya pasa tiempo. Elegir bien no depende de la moda, sino de dónde están tus clientes y de cuánto tiempo puedes dedicarle.</p>
+  <table>
+    <tr><th>Canal</th><th>Ventaja</th><th>Coste de entrada</th><th>Tiempo hasta resultados</th></tr>
+    <tr><td>Búsqueda orgánica (SEO)</td><td>Intención alta, coste bajo por visita</td><td>Tiempo y contenido</td><td>Meses</td></tr>
+    <tr><td>Publicidad de pago</td><td>Resultados inmediatos y medibles</td><td>Presupuesto constante</td><td>Días</td></tr>
+    <tr><td>Email</td><td>Relación directa con quien ya te conoce</td><td>Construir la lista</td><td>Semanas</td></tr>
+    <tr><td>Redes sociales</td><td>Visibilidad y confianza</td><td>Constancia</td><td>Meses</td></tr>
+    <tr><td>Alianzas y referidos</td><td>Confianza prestada</td><td>Tiempo en relaciones</td><td>Variable</td></tr>
+  </table>
+  <p>Para empezar, elige dos canales: uno de resultados rápidos (publicidad o contacto directo) y otro de construcción (SEO o email).</p>
+  <div class="footer"><span>Ventas digitales y gestión de una agencia web</span><span>13</span></div>
+</section>
+
+<section class="page">
+  <p class="eyebrow">Parte 2 · Captación</p>
+  <h2>SEO básico para servicios digitales</h2>
+  <p class="lead">Aparecer en buscadores cuando alguien busca "diseño web para fisioterapeutas en Madrid" es una de las formas más rentables de captar, porque la persona ya busca lo que ofreces.</p>
+  <h3>Lo que más pesa en la práctica</h3>
+  <ul>
+    <li>Páginas que responden a una búsqueda concreta, con un título claro.</li>
+    <li>Velocidad y uso correcto en móvil.</li>
+    <li>Contenido propio: casos, precios explicados, preguntas frecuentes.</li>
+    <li>Ficha de empresa completa en directorios y perfiles locales.</li>
+  </ul>
+  <div class="box"><strong>Orientación:</strong> las guías oficiales de buscadores explican qué valoran sus sistemas. Léelas en la fuente primaria, porque los consejos de terceros cambian con frecuencia.</div>
+  <div class="footer"><span>Ventas digitales y gestión de una agencia web</span><span>14</span></div>
+</section>
+
+<section class="page">
+  <p class="eyebrow">Parte 2 · Captación</p>
+  <h2>Publicidad de pago: cuándo y cómo</h2>
+  <p class="lead">La publicidad acelera los resultados, pero multiplica tanto los aciertos como los errores. Conviene empezar cuando ya sabes qué oferta funciona.</p>
+  <h3>Antes de gastar</h3>
+  <ol>
+    <li>Define el coste máximo que puedes pagar por cliente.</li>
+    <li>Prueba la oferta con un presupuesto pequeño y un público concreto.</li>
+    <li>Compara el coste por contacto con la tasa de cierre que ya conoces.</li>
+  </ol>
+  <h3>Fórmula de control</h3>
+  <div class="box">Coste máximo por contacto = (margen por cliente × tasa de cierre) — margen de seguridad.<br><span class="src">Ejemplo: margen de 400 €, cierre del 20 %, seguridad del 30 %: 400 × 0,20 = 80 €; 80 € − 24 € = 56 € como máximo por contacto.</span></div>
+  <div class="box warn"><strong>Advertencia:</strong> las cifras de coste por clic cambian según el sector y la temporada. Compara siempre tu propio histórico.</div>
+  <div class="footer"><span>Ventas digitales y gestión de una agencia web</span><span>15</span></div>
+</section>
+
+<section class="page">
+  <p class="eyebrow">Parte 2 · Captación</p>
+  <h2>Landing pages: una página, una acción</h2>
+  <p class="lead">Una landing es una página pensada para una sola acción: dejar datos, reservar o comprar. Si tiene menú, enlaces y varias opciones, distrae y baja la conversión.</p>
+  <h3>Estructura de una landing que convierte</h3>
+  <ol>
+    <li><strong>Titular:</strong> el resultado que obtiene el cliente.</li>
+    <li><strong>Subtítulo:</strong> para quién es y en cuánto tiempo.</li>
+    <li><strong>Prueba:</strong> un caso, una cifra verificable o una valoración real.</li>
+    <li><strong>Oferta:</strong> qué recibe y qué tiene que hacer.</li>
+    <li><strong>Objeciones:</strong> precio, plazo, riesgo.</li>
+    <li><strong>Llamada a la acción:</strong> un único botón, repetido al final.</li>
+  </ol>
+  <div class="box"><strong>Prueba A/B:</strong> cambia una sola cosa a la vez (titular, botón o imagen) y espera a tener datos suficientes antes de decidir.</div>
+  <div class="footer"><span>Ventas digitales y gestión de una agencia web</span><span>16</span></div>
+</section>
+
+<section class="page">
+  <p class="eyebrow">Parte 2 · Captación</p>
+  <h2>El formulario: lo justo, en el momento justo</h2>
+  <p class="lead">El formulario es el punto donde la intención se convierte en dato. Cada campo tiene un coste en conversión, así que cada uno debe justificarse.</p>
+  <table>
+    <tr><th>Campo</th><th>¿Imprescindible?</th><th>Por qué</th></tr>
+    <tr><td>Nombre</td><td>Sí</td><td>Para tratar al cliente con cercanía</td></tr>
+    <tr><td>Correo</td><td>Sí</td><td>Canal principal de seguimiento</td></tr>
+    <tr><td>Teléfono</td><td>Según el servicio</td><td>Mejora la respuesta, pero puede frenar</td></tr>
+    <tr><td>Presupuesto</td><td>No al inicio</td><td>Se pregunta en la conversación</td></tr>
+    <tr><td>Dirección</td><td>No</td><td>Solo si la necesitas para la oferta</td></tr>
+  </table>
+  <p>Explica por qué pides cada dato y qué pasa después. Una frase como "te enviaremos el cálculo por correo en menos de 24 horas" aumenta la confianza.</p>
+  <div class="footer"><span>Ventas digitales y gestión de una agencia web</span><span>17</span></div>
+</section>
+
+<section class="page">
+  <p class="eyebrow">Parte 2 · Captación</p>
+  <h2>Redes sociales: constancia más que viralidad</h2>
+  <p class="lead">En redes, lo que funciona es la constancia en un tema concreto. Una cuenta que publica sobre webs para clínicas durante un año genera más confianza que una que sube de todo sin rumbo.</p>
+  <h3>Un plan semanal sencillo</h3>
+  <ul>
+    <li>Una pieza de valor: un consejo con un ejemplo.</li>
+    <li>Una pieza de prueba: un caso, un antes y un después.</li>
+    <li>Una pieza de conversación: una pregunta a la audiencia.</li>
+  </ul>
+  <div class="box warn"><strong>Cuidado:</strong> los algoritmos cambian con frecuencia. Mide la respuesta de tu audiencia y no dependas de un único formato.</div>
+  <div class="footer"><span>Ventas digitales y gestión de una agencia web</span><span>18</span></div>
+</section>
+
+<section class="page">
+  <p class="eyebrow">Parte 2 · Captación</p>
+  <h2>Email: la lista como activo propio</h2>
+  <p class="lead">La lista de correos es el único canal que controlas al cien por cien. Ni el algoritmo ni la plataforma pueden quitártela, aunque sí conviene cuidar la entregabilidad.</p>
+  <h3>Principios básicos</h3>
+  <ul>
+    <li>Pide permiso explícito para escribir y explica qué recibirá la persona.</li>
+    <li>Ofrece un valor concreto en cada envío, no solo promociones.</li>
+    <li>Respeta la baja y elimina a quien no abre durante mucho tiempo.</li>
+  </ul>
+  <h3>Cumplimiento legal</h3>
+  <p>En la Unión Europea el consentimiento para comunicaciones comerciales y el tratamiento de datos están regulados por el RGPD y la normativa de comercio electrónico. Consulta a un profesional antes de montar una lista.</p>
+  <div class="footer"><span>Ventas digitales y gestión de una agencia web</span><span>19</span></div>
+</section>
+
+<section class="page">
+  <p class="eyebrow">Parte 2 · Captación</p>
+  <h2>Alianzas y referidos: la captación más barata</h2>
+  <p class="lead">Un proveedor de confianza que te recomienda vale más que cualquier anuncio. Las alianzas funcionan cuando ambos ganan algo y el cliente recibe un servicio bien hecho.</p>
+  <h3>Tipos de alianza</h3>
+  <ul>
+    <li><strong>Complementarios:</strong> quien vende fotografía, abogados o contables que atienden a tu mismo cliente.</li>
+    <li><strong>Prescriptores:</strong> asociaciones, colegios profesionales o consultores.</li>
+    <li><strong>Clientes actuales:</strong> un incentivo claro por cada recomendación que se convierte.</li>
+  </ul>
+  <div class="box"><strong>Regla:</strong> nunca pidas referidos sin haber entregado un resultado. Primero el trabajo, después la petición.</div>
+  <div class="footer"><span>Ventas digitales y gestión de una agencia web</span><span>20</span></div>
+</section>
+
+<section class="page">
+  <p class="eyebrow">Parte 2 · Captación</p>
+  <h2>Medir la captación sin autoengañarse</h2>
+  <p class="lead">Un canal que genera muchas visitas puede no generar ningún cliente. Mide lo que cuesta llegar a una venta, no lo que cuesta llegar a una visita.</p>
+  <table>
+    <tr><th>Indicador</th><th>Cómo se calcula</th></tr>
+    <tr><td>Coste por lead</td><td>Gasto del canal ÷ leads del canal</td></tr>
+    <tr><td>Coste por cliente</td><td>Gasto del canal ÷ clientes del canal</td></tr>
+    <tr><td>Retorno por canal</td><td>Ingresos del canal ÷ gasto del canal</td></tr>
+  </table>
+  <p>Revisa estos indicadores al menos una vez al mes y decide con datos qué canal ampliar o cerrar.</p>
+  <div class="footer"><span>Ventas digitales y gestión de una agencia web</span><span>21</span></div>
+</section>
+
+<section class="page">
+  <p class="eyebrow">Parte 2 · Captación</p>
+  <h2>Resumen y plan de captación de 30 días</h2>
+  <table>
+    <tr><th>Semana</th><th>Acción</th></tr>
+    <tr><td>1</td><td>Elige dos canales y define el indicador que vas a medir.</td></tr>
+    <tr><td>2</td><td>Crea una oferta-imán y una landing con una sola acción.</td></tr>
+    <tr><td>3</td><td>Publica la oferta en los dos canales y registra cada lead por origen.</td></tr>
+    <tr><td>4</td><td>Revisa resultados, cambia una cosa del formulario o del titular y repite.</td></tr>
+  </table>
+  <div class="footer"><span>Ventas digitales y gestión de una agencia web</span><span>22</span></div>
+</section>
+<section class="page">
+  <p class="eyebrow">Parte 3 · Gestión de leads</p>
+  <h2>Qué es un lead y cuándo deja de serlo</h2>
+  <p class="lead">Un lead es una persona que ha mostrado interés. No es un cliente, ni siquiera una oportunidad. Confundir estas etapas infla las cifras y hace perder tiempo.</p>
+  <table>
+    <tr><th>Etapa</th><th>Criterio para entrar</th></tr>
+    <tr><td>Lead</td><td>Ha dejado datos de contacto</td></tr>
+    <tr><td>Lead cualificado (MQL)</td><td>Encaja con tu cliente ideal y ha hecho una acción relevante</td></tr>
+    <tr><td>Lead cualificado para ventas (SQL)</td><td>Tiene necesidad, presupuesto y puede decidir</td></tr>
+    <tr><td>Oportunidad</td><td>Hay propuesta o presupuesto enviado</td></tr>
+    <tr><td>Cliente</td><td>Ha pagado</td></tr>
+  </table>
+  <p>Define estos criterios por escrito. Cuando el equipo los comparte, las conversaciones son más coherentes y los datos son comparables mes a mes.</p>
+  <div class="footer"><span>Ventas digitales y gestión de una agencia web</span><span>23</span></div>
+</section>
+
+<section class="page">
+  <p class="eyebrow">Parte 3 · Gestión de leads</p>
+  <h2>Cualificar con cuatro preguntas</h2>
+  <p class="lead">La cualificación decide a quién dedicas tiempo. Un método conocido es BANT: presupuesto, autoridad, necesidad y plazo. Lo puedes adaptar a tu negocio.</p>
+  <ol>
+    <li><strong>Necesidad:</strong> ¿tiene un problema concreto que tu servicio resuelve?</li>
+    <li><strong>Presupuesto:</strong> ¿tiene una cifra orientativa para invertir?</li>
+    <li><strong>Autoridad:</strong> ¿decide esta persona o hay que convencer a alguien más?</li>
+    <li><strong>Plazo:</strong> ¿cuándo quiere empezar y por qué esa fecha?</li>
+  </ol>
+  <div class="box"><strong>Consejo:</strong> no preguntes las cuatro cosas en un formulario. Hazlo en una conversación corta, porque en un formulario se contesta cualquier cosa.</div>
+  <div class="footer"><span>Ventas digitales y gestión de una agencia web</span><span>24</span></div>
+</section>
+
+<section class="page">
+  <p class="eyebrow">Parte 3 · Gestión de leads</p>
+  <h2>La velocidad de respuesta</h2>
+  <p class="lead">Responder rápido es una de las pocas ventajas que cuestan poco y se notan mucho. La idea general está documentada: cuanto antes contactas, más probable es que la conversación avance.</p>
+  <h3>Lo que dice el estudio más citado</h3>
+  <p>El artículo de Harvard Business Review de Oldroyd, McElheran y Elkington (2011), "The Short Life of Online Sales Leads", describe que las empresas que contactaban en la primera hora tenían mucha más probabilidad de cualificar un lead que las que tardaban más. Las cifras concretas varían según las fuentes secundarias, así que consulta el artículo original antes de citarlas.</p>
+  <div class="box warn"><strong>Advertencia:</strong> muchos blogs repiten multiplicadores y tamaños de muestra distintos. No los uses como dato exacto.</div>
+  <h3>Cómo responder rápido sin ser un robot</h3>
+  <ul>
+    <li>Confirma la recepción en menos de cinco minutos con un correo automático útil.</li>
+    <li>Haz la llamada o el mensaje personal en el mismo día, dentro de tu horario.</li>
+    <li>Ten una plantilla de primera respuesta, pero personalízala con una pregunta concreta.</li>
+  </ul>
+  <div class="footer"><span>Ventas digitales y gestión de una agencia web</span><span>25</span></div>
+</section>
+
+<section class="page">
+  <p class="eyebrow">Parte 3 · Gestión de leads</p>
+  <h2>Puntuación de leads: decidir qué atender primero</h2>
+  <p class="lead">El lead scoring asigna puntos a cada lead según su encaje y su comportamiento. Así sabes a quién llamar hoy y a quién le toca un seguimiento automático.</p>
+  <table>
+    <tr><th>Criterio</th><th class="num">Puntos</th></tr>
+    <tr><td>Sector en tu nicho</td><td class="num">+20</td></tr>
+    <tr><td>Empresa con más de un empleado</td><td class="num">+10</td></tr>
+    <tr><td>Ha visitado la página de precios</td><td class="num">+15</td></tr>
+    <tr><td>Ha abierto dos correos seguidos</td><td class="num">+10</td></tr>
+    <tr><td>Sin presupuesto ni plazo</td><td class="num">−15</td></tr>
+  </table>
+  <p>Los puntos son ejemplos. Ajústalos con tus datos reales: revisa cada trimestre qué leads acabaron siendo clientes y qué puntos tenían.</p>
+  <div class="footer"><span>Ventas digitales y gestión de una agencia web</span><span>26</span></div>
+</section>
+
+<section class="page">
+  <p class="eyebrow">Parte 3 · Gestión de leads</p>
+  <h2>El CRM: la memoria de tu negocio</h2>
+  <p class="lead">Un CRM (gestión de relaciones con clientes) guarda cada contacto, cada conversación y cada etapa. Sin él, la información vive en la cabeza de una persona y en hojas de cálculo dispersas.</p>
+  <h3>Qué debe tener tu CRM como mínimo</h3>
+  <ul>
+    <li>Origen de cada lead (canal y campaña).</li>
+    <li>Etapa actual y fecha de la última acción.</li>
+    <li>Próxima acción con fecha.</li>
+    <li>Motivo de pérdida, cuando el lead no compra.</li>
+  </ul>
+  <div class="box"><strong>Regla de oro:</strong> si un dato no cambia ninguna decisión, no lo pidas ni lo guardes.</div>
+  <div class="footer"><span>Ventas digitales y gestión de una agencia web</span><span>27</span></div>
+</section>
+
+<section class="page">
+  <p class="eyebrow">Parte 3 · Gestión de leads</p>
+  <h2>El pipeline: visualizar el dinero que viene</h2>
+  <p class="lead">El pipeline es la lista de oportunidades abiertas, agrupadas por etapa y con su valor. Te dice cuánto ingreso probable tienes en las próximas semanas.</p>
+  <table>
+    <tr><th>Etapa</th><th class="num">Oportunidades</th><th class="num">Valor medio</th><th class="num">Probabilidad</th><th class="num">Valor ponderado</th></tr>
+    <tr><td>Propuesta enviada</td><td class="num">4</td><td class="num">1.490 €</td><td class="num">40 %</td><td class="num">2.384 €</td></tr>
+    <tr><td>Negociación</td><td class="num">2</td><td class="num">1.490 €</td><td class="num">60 %</td><td class="num">1.788 €</td></tr>
+    <tr><td>Cerrado</td><td class="num">1</td><td class="num">499 €</td><td class="num">100 %</td><td class="num">499 €</td></tr>
+  </table>
+  <p class="src">Ejemplo hipotético con cifras ilustrativas.</p>
+  <div class="footer"><span>Ventas digitales y gestión de una agencia web</span><span>28</span></div>
+</section>
+
+<section class="page">
+  <p class="eyebrow">Parte 3 · Gestión de leads</p>
+  <h2>Previsión de ventas: cómo estimar sin adivinar</h2>
+  <p class="lead">Una previsión honesta se construye con las etapas del pipeline y con tu histórico de conversión. Si no tienes histórico, empieza con estimaciones prudentes y corrígelas mes a mes.</p>
+  <h3>Método sencillo</h3>
+  <ol>
+    <li>Suma el valor ponderado del pipeline de las próximas 4 semanas.</li>
+    <li>Compara con lo que has vendido en las últimas 4 semanas.</li>
+    <li>Aplica un factor de prudencia del 70 % si el mercado está en una fase irregular.</li>
+  </ol>
+  <div class="box warn"><strong>Advertencia:</strong> una previsión nunca es una promesa. Sirve para decidir cuánto gastar en captación y cuánto tiempo dedicar a cada cliente.</div>
+  <div class="footer"><span>Ventas digitales y gestión de una agencia web</span><span>29</span></div>
+</section>
+
+<section class="page">
+  <p class="eyebrow">Parte 3 · Gestión de leads</p>
+  <h2>Seguimiento: el arte de volver a escribir</h2>
+  <p class="lead">La mayoría de las ventas se cierran después del tercer o cuarto contacto. Pero la mayoría de vendedores deja de insistir al primero o al segundo.</p>
+  <h3>Cadencia recomendable</h3>
+  <table>
+    <tr><th>Contacto</th><th>Cuándo</th><th>Qué aportar</th></tr>
+    <tr><td>1.º</td><td>Mismo día</td><td>Respuesta a su consulta concreta</td></tr>
+    <tr><td>2.º</td><td>A los 2 días</td><td>Un caso parecido al suyo</td></tr>
+    <tr><td>3.º</td><td>A los 5 días</td><td>Una pregunta directa</td></tr>
+    <tr><td>4.º</td><td>A los 10 días</td><td>Un último mensaje claro, sin presión</td></tr>
+  </table>
+  <p>Después de este punto, muévelo a la secuencia de nutrición y no lo olvides: quien no compra hoy puede comprar dentro de seis meses.</p>
+  <div class="footer"><span>Ventas digitales y gestión de una agencia web</span><span>30</span></div>
+</section>
+
+<section class="page">
+  <p class="eyebrow">Parte 3 · Gestión de leads</p>
+  <h2>Por qué se pierden los leads</h2>
+  <p class="lead">Analizar los leads perdidos es tan útil como celebrar las ventas. Casi siempre el motivo se repite.</p>
+  <table>
+    <tr><th>Motivo</th><th>Cómo prevenirlo</th></tr>
+    <tr><td>No hubo respuesta a tiempo</td><td>Alertas y plantillas de primera respuesta</td></tr>
+    <tr><td>El precio no estaba claro</td><td>Rango de precios publicado</td></tr>
+    <tr><td>No era su necesidad</td><td>Mejor cualificación en la primera llamada</td></tr>
+    <tr><td>Se fue con la competencia</td><td>Diferenciación y prueba social</td></tr>
+  </table>
+  <div class="footer"><span>Ventas digitales y gestión de una agencia web</span><span>31</span></div>
+</section>
+
+<section class="page">
+  <p class="eyebrow">Parte 3 · Gestión de leads</p>
+  <h2>Resumen de la parte 3</h2>
+  <ul>
+    <li>Define por escrito qué es un lead, un MQL, un SQL y una oportunidad.</li>
+    <li>Cualifica con cuatro preguntas, en conversación.</li>
+    <li>Responde rápido, con una plantilla personalizada.</li>
+    <li>Guarda origen, etapa y próxima acción en un CRM.</li>
+    <li>Usa el pipeline para prever y el seguimiento para cerrar.</li>
+  </ul>
+  <div class="footer"><span>Ventas digitales y gestión de una agencia web</span><span>32</span></div>
+</section>
+<section class="page">
+  <p class="eyebrow">Parte 4 · Ventas consultivas</p>
+  <h2>Qué es vender de forma consultiva</h2>
+  <p class="lead">Vender de forma consultiva es ayudar al cliente a entender su problema antes de proponer una solución. El vendedor hace preguntas, escucha y propone solo lo que encaja.</p>
+  <p>Esto no significa ser pasivo. Significa que la propuesta llega cuando el cliente ya ha reconocido el problema con sus propias palabras, y eso reduce las objeciones.</p>
+  <div class="footer"><span>Ventas digitales y gestión de una agencia web</span><span>33</span></div>
+</section>
+
+<section class="page">
+  <p class="eyebrow">Parte 4 · Ventas consultivas</p>
+  <h2>La primera llamada de descubrimiento</h2>
+  <p class="lead">La llamada de descubrimiento sirve para entender, no para vender. Dura entre 20 y 30 minutos y tiene una estructura clara.</p>
+  <ol>
+    <li><strong>Encuadre (2 min):</strong> qué vais a hacer en la llamada y qué necesitas saber.</li>
+    <li><strong>Situación actual (5 min):</strong> qué tiene hoy, qué funciona y qué no.</li>
+    <li><strong>Consecuencias (5 min):</strong> qué pierde por no resolverlo.</li>
+    <li><strong>Objetivo (5 min):</strong> qué resultado quiere y cómo lo mediría.</li>
+    <li><strong>Siguiente paso (3 min):</strong> propuesta, fecha y responsable.</li>
+  </ol>
+  <div class="box"><strong>Pregunta útil:</strong> "¿qué tendría que pasar en seis meses para que consideres este proyecto un éxito?"</div>
+  <div class="footer"><span>Ventas digitales y gestión de una agencia web</span><span>34</span></div>
+</section>
+
+<section class="page">
+  <p class="eyebrow">Parte 4 · Ventas consultivas</p>
+  <h2>Escucha activa: lo que el cliente no dice</h2>
+  <p class="lead">Muchas ventas se pierden porque el vendedor escucha para responder, no para entender. La escucha activa consiste en reformular, preguntar y dejar silencios.</p>
+  <h3>Técnicas básicas</h3>
+  <ul>
+    <li><strong>Reformular:</strong> "Entiendo que el problema es que recibes consultas pero no sabes cuáles son serias."</li>
+    <li><strong>Profundizar:</strong> "¿Qué hace que ese problema sea urgente ahora?"</li>
+    <li><strong>Silencio:</strong> espera tres segundos después de cada respuesta antes de hablar.</li>
+  </ul>
+  <div class="footer"><span>Ventas digitales y gestión de una agencia web</span><span>35</span></div>
+</section>
+
+<section class="page">
+  <p class="eyebrow">Parte 4 · Ventas consultivas</p>
+  <h2>Preguntas que abren conversaciones</h2>
+  <p class="lead">Una buena pregunta obliga a pensar y revela información que no aparece en un formulario.</p>
+  <table>
+    <tr><th>Área</th><th>Pregunta</th></tr>
+    <tr><td>Problema</td><td>¿Qué es lo que más te frustra del proceso actual?</td></tr>
+    <tr><td>Impacto</td><td>¿Cuánto tiempo o dinero te cuesta esa situación cada mes?</td></tr>
+    <tr><td>Decisión</td><td>¿Quién más participa en esta decisión?</td></tr>
+    <tr><td>Experiencia</td><td>¿Qué has intentado antes y por qué no funcionó?</td></tr>
+    <tr><td>Criterio</td><td>¿Qué tendría que cumplir la solución para ti?</td></tr>
+  </table>
+  <div class="footer"><span>Ventas digitales y gestión de una agencia web</span><span>36</span></div>
+</section>
+
+<section class="page">
+  <p class="eyebrow">Parte 4 · Ventas consultivas</p>
+  <h2>La propuesta: estructura que se entiende</h2>
+  <p class="lead">Una propuesta buena se lee en cinco minutos y responde a las preguntas que el cliente ya se hizo en la llamada.</p>
+  <ol>
+    <li>Resumen del problema, con sus propias palabras.</li>
+    <li>Solución propuesta, con alcance claro.</li>
+    <li>Entregables y plazos por fase.</li>
+    <li>Inversión y forma de pago.</li>
+    <li>Qué necesitas tú del cliente.</li>
+    <li>Siguiente paso con fecha.</li>
+  </ol>
+  <div class="box warn"><strong>Advertencia:</strong> no incluyas nada que no hayas acordado. Lo que no está en la propuesta, se acaba discutiendo en la factura.</div>
+  <div class="footer"><span>Ventas digitales y gestión de una agencia web</span><span>37</span></div>
+</section>
+
+<section class="page">
+  <p class="eyebrow">Parte 4 · Ventas consultivas</p>
+  <h2>Presentar precios sin ponerse a la defensiva</h2>
+  <p class="lead">El precio se presenta mejor cuando está ligado al resultado y a las opciones. Ofrecer una única cifra sin contexto invita a regatear.</p>
+  <h3>Tres opciones de compra</h3>
+  <table>
+    <tr><th>Opción</th><th>Qué incluye</th><th class="num">Precio</th></tr>
+    <tr><td>Básica</td><td>Lo imprescindible para empezar</td><td class="num">499 €</td></tr>
+    <tr><td>Recomendada</td><td>Lo que resuelve el problema completo</td><td class="num">1.490 €</td></tr>
+    <tr><td>Completa</td><td>Acompañamiento y mantenimiento</td><td class="num">2.999 €</td></tr>
+  </table>
+  <p class="src">Cifras ilustrativas, tomadas como ejemplo de estructura de precios.</p>
+  <div class="footer"><span>Ventas digitales y gestión de una agencia web</span><span>38</span></div>
+</section>
+
+<section class="page">
+  <p class="eyebrow">Parte 4 · Ventas consultivas</p>
+  <h2>Objeciones: entenderlas antes de responderlas</h2>
+  <p class="lead">Una objeción es una señal de interés con una duda. Responder rápido sin entenderla suele empeorar la situación.</p>
+  <table>
+    <tr><th>Objeción</th><th>Qué suele significar</th><th>Respuesta orientativa</th></tr>
+    <tr><td>"Es demasiado caro"</td><td>No ve el valor todavía</td><td>"¿Frente a qué lo comparas?"</td></tr>
+    <tr><td>"Lo pienso"</td><td>Hay una duda sin nombrar</td><td>"¿Qué parte te preocupa más?"</td></tr>
+    <tr><td>"Ya tengo a alguien"</td><td>Busca una segunda opinión</td><td>"¿Qué te gustaría que hiciera mejor?"</td></tr>
+  </table>
+  <div class="footer"><span>Ventas digitales y gestión de una agencia web</span><span>39</span></div>
+</section>
+
+<section class="page">
+  <p class="eyebrow">Parte 4 · Ventas consultivas</p>
+  <h2>El cierre: pedir la decisión con claridad</h2>
+  <p class="lead">Cerrar no es presionar. Es preguntar directamente si quiere empezar y qué necesita para decidir.</p>
+  <h3>Frases que funcionan</h3>
+  <ul>
+    <li>"¿Quieres que empecemos la próxima semana o prefieres esperar a tener el presupuesto aprobado?"</li>
+    <li>"¿Qué te falta para tomar la decisión hoy?"</li>
+    <li>"Si estás de acuerdo con el alcance, te envío el contrato ahora mismo."</li>
+  </ul>
+  <div class="footer"><span>Ventas digitales y gestión de una agencia web</span><span>40</span></div>
+</section>
+
+<section class="page">
+  <p class="eyebrow">Parte 4 · Ventas consultivas</p>
+  <h2>Negociar sin perder el margen</h2>
+  <p class="lead">Negociar es intercambiar, no ceder. Cada concesión debe pedir algo a cambio.</p>
+  <table>
+    <tr><th>Si el cliente pide...</th><th>Puedes ofrecer a cambio...</th></tr>
+    <tr><td>Un descuento</td><td>Pago anticipado o compromiso de caso de éxito</td></tr>
+    <tr><td>Más plazo</td><td>Menos alcance en la primera fase</td></tr>
+    <tr><td>Más alcance</td><td>Un ajuste de precio o una fase posterior</td></tr>
+  </table>
+  <div class="box"><strong>Regla:</strong> nunca reduzcas precio sin reducir alcance, plazo o riesgo para el cliente.</div>
+  <div class="footer"><span>Ventas digitales y gestión de una agencia web</span><span>41</span></div>
+</section>
+
+<section class="page">
+  <p class="eyebrow">Parte 4 · Ventas consultivas</p>
+  <h2>Resumen de la parte 4</h2>
+  <ul>
+    <li>Descubre antes de proponer: cinco bloques en la llamada.</li>
+    <li>Escucha activa: reformular, profundizar, esperar.</li>
+    <li>La propuesta se lee en cinco minutos y no incluye nada no acordado.</li>
+    <li>Tres opciones de precio, y el precio ligado al resultado.</li>
+    <li>Cerrar pidiendo la decisión, con claridad.</li>
+  </ul>
+  <div class="footer"><span>Ventas digitales y gestión de una agencia web</span><span>42</span></div>
+</section>
+<section class="page">
+  <p class="eyebrow">Parte 5 · Productos digitales</p>
+  <h2>Qué es un producto digital</h2>
+  <p class="lead">Un producto digital es algo que el cliente recibe sin que tengas que hacer un trabajo nuevo por cada venta: un archivo, un acceso, una herramienta o un curso grabado.</p>
+  <p>La ventaja es el margen y la escala. La dificultad es que hay que crear el producto antes de vender, y que la entrega, el soporte y las devoluciones se gestionan igual aunque nadie te llame.</p>
+  <h3>Tipos más habituales</h3>
+  <ul>
+    <li>Plantillas y recursos (Figma, Excel, documentos).</li>
+    <li>Herramientas sencillas (calculadoras, simuladores, generadores).</li>
+    <li>Guías y libros digitales.</li>
+    <li>Cursos y webinars grabados.</li>
+    <li>Suscripciones de acceso continuo.</li>
+  </ul>
+  <div class="footer"><span>Ventas digitales y gestión de una agencia web</span><span>43</span></div>
+</section>
+
+<section class="page">
+  <p class="eyebrow">Parte 5 · Productos digitales</p>
+  <h2>Elegir qué producto crear</h2>
+  <p class="lead">El mejor producto nace de un problema que ya has resuelto para clientes. Si lo has hecho a medida tres veces, probablemente hay un producto ahí.</p>
+  <table>
+    <tr><th>Criterio</th><th>Pregunta</th></tr>
+    <tr><td>Demanda</td><td>¿Cuántas personas buscan esta solución?</td></tr>
+    <tr><td>Experiencia</td><td>¿Lo has hecho ya para clientes reales?</td></tr>
+    <tr><td>Complejidad</td><td>¿Puedes terminarlo en menos de dos meses?</td></tr>
+    <tr><td>Mantenimiento</td><td>¿Necesitará cambios cada mes?</td></tr>
+  </table>
+  <div class="box"><strong>Prueba barata:</strong> antes de crear el producto completo, véndelo como preventa con una descripción clara y un plazo de entrega. Si nadie compra, no lo hagas.</div>
+  <div class="footer"><span>Ventas digitales y gestión de una agencia web</span><span>44</span></div>
+</section>
+
+<section class="page">
+  <p class="eyebrow">Parte 5 · Productos digitales</p>
+  <h2>Precio de un producto digital</h2>
+  <p class="lead">Un producto digital no se vende por el tiempo que te llevó, sino por el resultado que da. Pero el precio tiene que cubrir tu esfuerzo, tu soporte y tu captación.</p>
+  <h3>Un método para empezar</h3>
+  <ol>
+    <li>Estima el valor que genera para el comprador (horas ahorradas, ingresos que ayuda a captar).</li>
+    <li>Fija un precio entre el 10 % y el 30 % de ese valor, según el riesgo que asumes.</li>
+    <li>Compara con lo que cobra la competencia directa, sin copiarla.</li>
+  </ol>
+  <div class="box"><strong>Ejemplo:</strong> un simulador que ahorra 6 horas de análisis a un consultor, valoradas en 20 € la hora, tiene un valor de 120 €. Un precio de 29,99 € está muy por debajo de ese valor, lo que facilita la compra.</div>
+  <div class="footer"><span>Ventas digitales y gestión de una agencia web</span><span>45</span></div>
+</section>
+
+<section class="page">
+  <p class="eyebrow">Parte 5 · Productos digitales</p>
+  <h2>Precio de referencia y precio ancla</h2>
+  <p class="lead">Mostrar un precio de comparación (el precio "antes") ayuda a entender el valor. Debe ser honesto: un precio de comparación que nunca se ha cobrado puede considerarse engañoso.</p>
+  <table>
+    <tr><th>Concepto</th><th>Regla</th></tr>
+    <tr><td>Precio de comparación</td><td>Debe ser un precio real al que se haya vendido o una referencia clara de mercado</td></tr>
+    <tr><td>Descuento</td><td>Limitado en el tiempo y explicado</td></tr>
+    <tr><td>Precio ancla</td><td>Un plan superior que hace atractivo el intermedio</td></tr>
+  </table>
+  <div class="box warn"><strong>Cuidado legal:</strong> en la UE, las referencias de precio y los descuentos están regulados. Revisa la normativa de precios rebajados y comercio electrónico antes de publicar.</div>
+  <div class="footer"><span>Ventas digitales y gestión de una agencia web</span><span>46</span></div>
+</section>
+
+<section class="page">
+  <p class="eyebrow">Parte 5 · Productos digitales</p>
+  <h2>Entrega: que el cliente reciba lo que compró</h2>
+  <p class="lead">La entrega es parte del producto. Si el comprador no encuentra el archivo o el acceso, la compra se convierte en problema.</p>
+  <ul>
+    <li>Confirmación de compra con instrucciones y el enlace de descarga.</li>
+    <li>Correo de bienvenida con el resumen de lo que incluye y cómo usarlo.</li>
+    <li>Un canal de soporte visible, con tiempo de respuesta publicado.</li>
+    <li>Copia de seguridad del archivo en tu propio almacenamiento.</li>
+  </ul>
+  <div class="footer"><span>Ventas digitales y gestión de una agencia web</span><span>47</span></div>
+</section>
+
+<section class="page">
+  <p class="eyebrow">Parte 5 · Productos digitales</p>
+  <h2>Plataformas para vender</h2>
+  <p class="lead">La plataforma gestiona el pago, la entrega y a menudo los impuestos. Elegir una depende de cuánto control quieres y cuánto quieres delegar.</p>
+  <table>
+    <tr><th>Tipo</th><th>Ventaja</th><th>Límite</th></tr>
+    <tr><td>Tienda propia (Shopify u otra)</td><td>Control total de marca y datos</td><td>Hay que configurar la entrega</td></tr>
+    <tr><td>Plataforma de cursos</td><td>Acceso a alumnos y progreso</td><td>Comisiones y dependencia</td></tr>
+    <tr><td>Marketplace de productos</td><td>Tráfico ya existente</td><td>Menos control sobre la relación</td></tr>
+  </table>
+  <p class="src">Consulta siempre las condiciones y comisiones actuales de cada plataforma.</p>
+  <div class="footer"><span>Ventas digitales y gestión de una agencia web</span><span>48</span></div>
+</section>
+
+<section class="page">
+  <p class="eyebrow">Parte 5 · Productos digitales</p>
+  <h2>Impuestos en las ventas digitales en la UE</h2>
+  <p class="lead">Vender servicios y productos digitales a particulares en otros países de la UE tiene reglas de IVA específicas. Conviene entenderlas antes de vender, no después.</p>
+  <ul>
+    <li>El IVA aplicable suele depender del país de residencia del comprador.</li>
+    <li>Existen umbrales y ventanillas únicas para simplificar la declaración.</li>
+    <li>La factura y el registro de operaciones deben cumplir la normativa de tu país.</li>
+  </ul>
+  <div class="box warn"><strong>Importante:</strong> esta guía no es asesoramiento fiscal. Consulta con un asesor o gestor antes de empezar a vender.</div>
+  <div class="footer"><span>Ventas digitales y gestión de una agencia web</span><span>49</span></div>
+</section>
+
+<section class="page">
+  <p class="eyebrow">Parte 5 · Productos digitales</p>
+  <h2>Protección de datos y condiciones de compra</h2>
+  <p class="lead">Cualquier tienda que recoja datos personales debe informar sobre cómo los usa y qué derechos tiene el cliente.</p>
+  <h3>Documentos básicos</h3>
+  <ul>
+    <li>Política de privacidad (RGPD).</li>
+    <li>Aviso legal con datos de la empresa.</li>
+    <li>Condiciones de compra, incluido el derecho de desistimiento cuando aplique.</li>
+    <li>Política de devoluciones clara para productos digitales.</li>
+  </ul>
+  <div class="footer"><span>Ventas digitales y gestión de una agencia web</span><span>50</span></div>
+</section>
+
+<section class="page">
+  <p class="eyebrow">Parte 5 · Productos digitales</p>
+  <h2>Lanzamiento: preparar, anunciar, medir</h2>
+  <p class="lead">Un lanzamiento bien preparado tiene una fecha, una lista de personas que avisar y un objetivo medible.</p>
+  <table>
+    <tr><th>Fase</th><th>Qué hacer</th></tr>
+    <tr><td>Antes</td><td>Preventa a tu lista, probar la compra completa, preparar soporte</td></tr>
+    <tr><td>Durante</td><td>Anunciar en tus canales, responder dudas en directo</td></tr>
+    <tr><td>Después</td><td>Pedir opiniones, medir conversiones, corregir la ficha</td></tr>
+  </table>
+  <div class="footer"><span>Ventas digitales y gestión de una agencia web</span><span>51</span></div>
+</section>
+
+<section class="page">
+  <p class="eyebrow">Parte 5 · Productos digitales</p>
+  <h2>Resumen de la parte 5</h2>
+  <ul>
+    <li>Crea un producto a partir de un problema que ya has resuelto.</li>
+    <li>Valida con preventa antes de construir.</li>
+    <li>Fija el precio por valor, con referencias honestas.</li>
+    <li>Cuida la entrega, el soporte y los documentos legales.</li>
+    <li>Revisa los impuestos antes de vender fuera de tu país.</li>
+  </ul>
+  <div class="footer"><span>Ventas digitales y gestión de una agencia web</span><span>52</span></div>
+</section>
+<section class="page">
+  <p class="eyebrow">Parte 6 · Gestión de una agencia web</p>
+  <h2>Qué significa dirigir una agencia pequeña</h2>
+  <p class="lead">Una agencia de páginas web vende tiempo, criterio y resultados. Dirigirla bien significa convertir ese trabajo en procesos que se repiten sin que dependa de una sola persona.</p>
+  <p>La mayoría de los problemas de una agencia pequeña vienen de tres cosas: precios sin método, proyectos sin alcance cerrado y cobros que llegan tarde. Esta parte trata cada una.</p>
+  <div class="footer"><span>Ventas digitales y gestión de una agencia web</span><span>53</span></div>
+</section>
+
+<section class="page">
+  <p class="eyebrow">Parte 6 · Gestión de una agencia web</p>
+  <h2>Proyecto o cuota: dos formas de cobrar</h2>
+  <table>
+    <tr><th>Modelo</th><th>Ventaja</th><th>Riesgo</th></tr>
+    <tr><td>Proyecto cerrado</td><td>Cobro claro al inicio, cliente que entiende el precio</td><td>Si el alcance crece, se pierde margen</td></tr>
+    <tr><td>Cuota mensual</td><td>Ingresos recurrentes y relación continua</td><td>Hay que demostrar valor cada mes</td></tr>
+    <tr><td>Mixto</td><td>Proyecto inicial más cuota de mantenimiento</td><td>Más complejidad en la facturación</td></tr>
+  </table>
+  <p>Una agencia sana suele combinar proyecto y cuota: el proyecto financia la puesta en marcha y la cuota da estabilidad.</p>
+  <div class="footer"><span>Ventas digitales y gestión de una agencia web</span><span>54</span></div>
+</section>
+
+<section class="page">
+  <p class="eyebrow">Parte 6 · Gestión de una agencia web</p>
+  <h2>Cómo calcular un precio de proyecto</h2>
+  <p class="lead">Un precio bien calculado parte de las horas reales, el coste del equipo y el margen que necesitas para crecer.</p>
+  <div class="box"><strong>Fórmula base:</strong> precio = (horas estimadas × coste por hora) ÷ (1 − margen objetivo).</div>
+  <p><strong>Ejemplo hipotético:</strong> 40 horas × 25 € de coste por hora = 1.000 €. Con un margen objetivo del 40 %: 1.000 ÷ 0,60 = 1.667 €.</p>
+  <div class="box warn"><strong>Cuidado:</strong> el coste por hora debe incluir herramientas, formación, gestión y tiempo no facturable, no solo el sueldo.</div>
+  <div class="footer"><span>Ventas digitales y gestión de una agencia web</span><span>55</span></div>
+</section>
+
+<section class="page">
+  <p class="eyebrow">Parte 6 · Gestión de una agencia web</p>
+  <h2>Estimar sin perder dinero</h2>
+  <p class="lead">Las estimaciones fallan cuando se hacen sin conocer el alcance. Lo más seguro es dividir el proyecto en fases y estimar cada una.</p>
+  <ol>
+    <li>Descubrimiento y briefing.</li>
+    <li>Diseño y validación.</li>
+    <li>Desarrollo.</li>
+    <li>Pruebas, correcciones y lanzamiento.</li>
+    <li>Formación y soporte posterior.</li>
+  </ol>
+  <p>Añade siempre una reserva para cambios de alcance y explícala al cliente en la propuesta.</p>
+  <div class="footer"><span>Ventas digitales y gestión de una agencia web</span><span>56</span></div>
+</section>
+
+<section class="page">
+  <p class="eyebrow">Parte 6 · Gestión de una agencia web</p>
+  <h2>El proceso de proyecto: de la firma al lanzamiento</h2>
+  <table>
+    <tr><th>Fase</th><th>Entregable</th><th>Aprobación del cliente</th></tr>
+    <tr><td>Briefing</td><td>Documento de objetivos y contenidos</td><td>Sí</td></tr>
+    <tr><td>Diseño</td><td>Maquetas de las páginas principales</td><td>Sí</td></tr>
+    <tr><td>Desarrollo</td><td>Web funcional en entorno de pruebas</td><td>Sí</td></tr>
+    <tr><td>Lanzamiento</td><td>Web publicada y revisada</td><td>Sí</td></tr>
+  </table>
+  <p>Cada aprobación cierra una fase. Lo que llegue después se trata como cambio de alcance, con su presupuesto.</p>
+  <div class="footer"><span>Ventas digitales y gestión de una agencia web</span><span>57</span></div>
+</section>
+
+<section class="page">
+  <p class="eyebrow">Parte 6 · Gestión de una agencia web</p>
+  <h2>Gestión de cambios de alcance</h2>
+  <p class="lead">Los cambios son normales. Lo que hace daño es absorberlos en silencio.</p>
+  <ul>
+    <li>Registra cada petición de cambio por escrito.</li>
+    <li>Estima su coste en horas y comunica el precio antes de hacerlo.</li>
+    <li>Pide aprobación y deja constancia.</li>
+  </ul>
+  <div class="box"><strong>Frase útil:</strong> "Podemos incluirlo; supone unas 4 horas adicionales. ¿Lo añadimos al presupuesto?"</div>
+  <div class="footer"><span>Ventas digitales y gestión de una agencia web</span><span>58</span></div>
+</section>
+
+<section class="page">
+  <p class="eyebrow">Parte 6 · Gestión de una agencia web</p>
+  <h2>Contratos y condiciones</h2>
+  <p class="lead">El contrato es la herramienta que protege a ambas partes. No tiene que ser complicado, pero sí claro.</p>
+  <ul>
+    <li>Alcance y entregables, con lo que está excluido.</li>
+    <li>Calendario y dependencias (por ejemplo, contenidos que aporta el cliente).</li>
+    <li>Precio, forma de pago y penalizaciones por retraso en los pagos.</li>
+    <li>Propiedad intelectual y uso de materiales de terceros.</li>
+    <li>Condiciones de cancelación y de soporte posterior.</li>
+  </ul>
+  <div class="box warn"><strong>Importante:</strong> las plantillas genéricas no sustituyen a un profesional. Revisa el contrato con un abogado la primera vez.</div>
+  <div class="footer"><span>Ventas digitales y gestión de una agencia web</span><span>59</span></div>
+</section>
+
+<section class="page">
+  <p class="eyebrow">Parte 6 · Gestión de una agencia web</p>
+  <h2>Cobros: que el dinero llegue a tiempo</h2>
+  <p class="lead">Un proyecto que no se cobra no es un proyecto. Un calendario de pagos evita el estrés de tesorería.</p>
+  <table>
+    <tr><th>Hito</th><th class="num">Porcentaje</th></tr>
+    <tr><td>Firma</td><td class="num">40 %</td></tr>
+    <tr><td>Aprobación del diseño</td><td class="num">30 %</td></tr>
+    <tr><td>Lanzamiento</td><td class="num">30 %</td></tr>
+  </table>
+  <p class="src">Distribución ilustrativa. Adapta los porcentajes a tu caso.</p>
+  <div class="footer"><span>Ventas digitales y gestión de una agencia web</span><span>60</span></div>
+</section>
+
+<section class="page">
+  <p class="eyebrow">Parte 6 · Gestión de una agencia web</p>
+  <h2>Control de horas y rentabilidad por proyecto</h2>
+  <p class="lead">Si no sabes cuántas horas tarda cada proyecto, no sabes si ganas dinero. Registrar el tiempo es incómodo, pero es la única forma de corregir las estimaciones.</p>
+  <table>
+    <tr><th>Proyecto</th><th class="num">Precio</th><th class="num">Horas reales</th><th class="num">Ingreso por hora</th></tr>
+    <tr><td>Web clínica</td><td class="num">1.490 €</td><td class="num">38</td><td class="num">39 €</td></tr>
+    <tr><td>Tienda online</td><td class="num">2.999 €</td><td class="num">96</td><td class="num">31 €</td></tr>
+  </table>
+  <p class="src">Ejemplo hipotético.</p>
+  <div class="footer"><span>Ventas digitales y gestión de una agencia web</span><span>61</span></div>
+</section>
+
+<section class="page">
+  <p class="eyebrow">Parte 6 · Gestión de una agencia web</p>
+  <h2>Soporte y mantenimiento como servicio</h2>
+  <p class="lead">El soporte posterior al lanzamiento es una oportunidad de ingreso recurrente, pero debe venderse con un alcance claro: qué incluye, en qué plazo y qué queda fuera.</p>
+  <ul>
+    <li>Actualizaciones de seguridad y de software.</li>
+    <li>Copias de seguridad y monitorización.</li>
+    <li>Pequeños cambios de textos o imágenes, con un límite mensual.</li>
+  </ul>
+  <div class="footer"><span>Ventas digitales y gestión de una agencia web</span><span>62</span></div>
+</section>
+<section class="page">
+  <p class="eyebrow">Parte 7 · Finanzas</p>
+  <h2>Entender el dinero de tu negocio</h2>
+  <p class="lead">Una agencia puede facturar mucho y quedarse sin caja. Hay que separar ingresos, gastos, margen y tesorería.</p>
+  <table>
+    <tr><th>Concepto</th><th>Qué mide</th></tr>
+    <tr><td>Facturación</td><td>Lo que emites en un periodo</td></tr>
+    <tr><td>Margen bruto</td><td>Facturación menos coste directo de los proyectos</td></tr>
+    <tr><td>Beneficio neto</td><td>Lo que queda después de todos los gastos</td></tr>
+    <tr><td>Tesorería</td><td>El dinero disponible en cada momento</td></tr>
+  </table>
+  <div class="footer"><span>Ventas digitales y gestión de una agencia web</span><span>63</span></div>
+</section>
+
+<section class="page">
+  <p class="eyebrow">Parte 7 · Finanzas</p>
+  <h2>Coste de adquisición y valor del cliente</h2>
+  <p class="lead">Dos cifras explican si tu captación es sostenible: cuánto cuesta conseguir un cliente y cuánto deja a lo largo de la relación.</p>
+  <div class="box"><strong>CAC</strong> = gasto en captación ÷ nuevos clientes.<br><strong>LTV</strong> = ticket medio × margen × número medio de compras.</div>
+  <p><strong>Regla orientativa:</strong> muchos negocios buscan que el LTV sea varias veces el CAC. El número exacto depende del sector, así que compara con tu propio histórico.</p>
+  <div class="footer"><span>Ventas digitales y gestión de una agencia web</span><span>64</span></div>
+</section>
+
+<section class="page">
+  <p class="eyebrow">Parte 7 · Finanzas</p>
+  <h2>Ejemplo completo: CAC y LTV</h2>
+  <table>
+    <tr><th>Dato</th><th class="num">Valor</th></tr>
+    <tr><td>Gasto mensual en captación</td><td class="num">600 €</td></tr>
+    <tr><td>Clientes nuevos al mes</td><td class="num">6</td></tr>
+    <tr><td>CAC</td><td class="num">100 €</td></tr>
+    <tr><td>Ticket medio</td><td class="num">1.200 €</td></tr>
+    <tr><td>Margen</td><td class="num">40 %</td></tr>
+    <tr><td>Compras medias por cliente</td><td class="num">1,5</td></tr>
+    <tr><td>LTV</td><td class="num">720 €</td></tr>
+  </table>
+  <p class="src">Cifras hipotéticas. LTV = 1.200 × 0,40 × 1,5 = 720 €.</p>
+  <p>En este ejemplo, cada cliente cuesta 100 € y deja 720 € de margen a lo largo de la relación. Con esa relación, la captación es sostenible si el margen se mantiene.</p>
+  <div class="footer"><span>Ventas digitales y gestión de una agencia web</span><span>65</span></div>
+</section>
+
+<section class="page">
+  <p class="eyebrow">Parte 7 · Finanzas</p>
+  <h2>Tesorería: el dinero que necesitas cada mes</h2>
+  <p class="lead">Una agencia pequeña suele vivir de los cobros de cada mes. Calcular el colchón de seguridad evita decisiones de pánico.</p>
+  <ol>
+    <li>Suma todos los gastos fijos mensuales (herramientas, gestoría, seguros, alquiler).</li>
+    <li>Añade tus gastos personales necesarios.</li>
+    <li>Multiplica por tres: ese es un colchón mínimo recomendable.</li>
+  </ol>
+  <div class="box warn"><strong>Advertencia:</strong> el número de meses de colchón depende de la estabilidad de tus ingresos. Si dependes de un solo cliente, necesitas más.</div>
+  <div class="footer"><span>Ventas digitales y gestión de una agencia web</span><span>66</span></div>
+</section>
+
+<section class="page">
+  <p class="eyebrow">Parte 7 · Equipo y delegación</p>
+  <h2>Cuándo contratar al primer colaborador</h2>
+  <p class="lead">Contratar antes de tiempo arruina el margen; hacerlo tarde frena el crecimiento. Lo sensato es delegar cuando tienes procesos claros y demanda sostenida.</p>
+  <ul>
+    <li>Tienes más trabajo del que puedes hacer en una semana laboral normal.</li>
+    <li>Tus procesos están documentados y puedes explicarlos.</li>
+    <li>Tienes ingresos suficientes para pagar al colaborador durante tres meses sin depender de él.</li>
+  </ul>
+  <div class="footer"><span>Ventas digitales y gestión de una agencia web</span><span>67</span></div>
+</section>
+
+<section class="page">
+  <p class="eyebrow">Parte 7 · Equipo y delegación</p>
+  <h2>Delegar sin perder el control</h2>
+  <p class="lead">Delegar no es desaparecer. Es definir resultados, plazos y criterios de calidad, y revisar sin reescribir todo.</p>
+  <table>
+    <tr><th>Tarea</th><th>Quién la hace</th></tr>
+    <tr><td>Captación y primera respuesta</td><td>Tú al principio, después un asistente con plantillas</td></tr>
+    <tr><td>Diseño y desarrollo</td><td>Equipo, con tu revisión de calidad</td></tr>
+    <tr><td>Estrategia y cierre de clientes grandes</td><td>Tú</td></tr>
+  </table>
+  <div class="footer"><span>Ventas digitales y gestión de una agencia web</span><span>68</span></div>
+</section>
+
+<section class="page">
+  <p class="eyebrow">Parte 7 · Escalado</p>
+  <h2>Escalar sin romper la calidad</h2>
+  <p class="lead">Escalar es ganar más sin que la calidad caiga. Para eso hacen falta plantillas, procesos y una forma de medir la satisfacción del cliente.</p>
+  <h3>Tres palancas</h3>
+  <ul>
+    <li><strong>Procesos:</strong> cada proyecto sigue las mismas fases.</li>
+    <li><strong>Productos:</strong> plantillas y servicios estándar que se personalizan.</li>
+    <li><strong>Personas:</strong> roles claros y formación continua.</li>
+  </ul>
+  <div class="footer"><span>Ventas digitales y gestión de una agencia web</span><span>69</span></div>
+</section>
+
+<section class="page">
+  <p class="eyebrow">Parte 7 · Plan de 90 días</p>
+  <h2>Plan de acción de 90 días</h2>
+  <table>
+    <tr><th>Mes</th><th>Objetivo</th><th>Acciones clave</th></tr>
+    <tr><td>1</td><td>Ordenar la captación</td><td>Nicho, propuesta de valor, una oferta-imán, CRM con etapas</td></tr>
+    <tr><td>2</td><td>Mejorar la venta</td><td>Llamada de descubrimiento, propuesta estándar, seguimiento de cuatro pasos</td></tr>
+    <tr><td>3</td><td>Consolidar y medir</td><td>Métricas mensuales (conversión, CAC, LTV), revisión de precios y primer producto digital en preventa</td></tr>
+  </table>
+  <div class="footer"><span>Ventas digitales y gestión de una agencia web</span><span>70</span></div>
+</section>
+
+<section class="page">
+  <p class="eyebrow">Glosario y fuentes</p>
+  <h2>Glosario</h2>
+  <table>
+    <tr><th>Término</th><th>Significado</th></tr>
+    <tr><td>Lead</td><td>Persona que ha mostrado interés y ha dejado datos</td></tr>
+    <tr><td>MQL / SQL</td><td>Lead cualificado por marketing / por ventas</td></tr>
+    <tr><td>CRM</td><td>Sistema para gestionar clientes y oportunidades</td></tr>
+    <tr><td>CAC</td><td>Coste de adquisición de un cliente</td></tr>
+    <tr><td>LTV</td><td>Valor total que deja un cliente a lo largo de la relación</td></tr>
+    <tr><td>Nurturing</td><td>Acompañamiento de leads con contenido útil hasta la decisión</td></tr>
+  </table>
+  <div class="footer"><span>Ventas digitales y gestión de una agencia web</span><span>71</span></div>
+</section>
+
+<section class="page">
+  <p class="eyebrow">Fuentes y aviso final</p>
+  <h2>Fuentes citadas</h2>
+  <ul class="src">
+    <li>Oldroyd, J. B., McElheran, K. y Elkington, D. (2011). "The Short Life of Online Sales Leads". Harvard Business Review.</li>
+    <li><a href="https://firstpagesage.com/seo-blog/sales-funnel-conversion-rate-benchmarks/">FirstPageSage, benchmarks de conversión de embudos</a></li>
+    <li><a href="https://blog.hubspot.com/blog/tabid/6307/bid/30901/30-Thought-Provoking-Lead-Nurturing-Stats-You-Can-t-Ignore.aspx">HubSpot, estadísticas de nurturing de leads</a></li>
+    <li><a href="https://www.sender.net/blog/lead-nurturing-statistics/">Sender, estadísticas de nurturing de leads</a></li>
+  </ul>
+  <div class="box warn"><strong>Aviso:</strong> esta guía es divulgativa. No es asesoramiento financiero, fiscal ni legal. Las cifras de ejemplo son hipotéticas y las de terceros deben verificarse en su fuente original.</div>
+  <div class="footer"><span>Ventas digitales y gestión de una agencia web</span><span>71</span></div>
+</section>
+
+</body>
+</html>
