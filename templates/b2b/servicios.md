@@ -1,6 +1,6 @@
 # Catálogo de servicios B2B
 
-Precios orientativos para Web on Air Management. By AA. Sustituye los marcadores restantes antes de publicar.
+Precios sin IVA. Cualquier cambio de alcance se presupuesta aparte y se acuerda por escrito.
 
 ## Paquetes
 
@@ -22,13 +22,6 @@ Precios orientativos para Web on Air Management. By AA. Sustituye los marcadores
 - Certificado SSL y dominio configurado
 - Páginas legales (aviso legal, privacidad, cookies)
 - Formación de 1 hora para editar el contenido
-
-## Complementos
-- Tienda online (Shopify): [PRECIO]
-- Redacción de textos por página: [PRECIO]
-- Fotografía o vídeo corporativo: [PRECIO]
-- Mantenimiento mensual: [PRECIO]
-- Campañas de captación: [PRECIO]
 
 ## Condiciones
 - 50% al aceptar la propuesta, 50% a la entrega.
