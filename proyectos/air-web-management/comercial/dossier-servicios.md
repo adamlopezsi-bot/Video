@@ -19,29 +19,26 @@ Tres ideas resumen nuestra propuesta:
 
 # 2. Qué hacen las webs de servicios que venden
 
-Hemos revisado guías y casos publicados en 2025 y 2026 sobre webs de negocios de servicios. Estos son los patrones que más se repiten:
+Estos son los patrones que más se repiten en las webs de negocios de servicios que funcionan:
 
 ## 2.1 Una promesa clara en la portada
 
-Las fuentes coinciden en que la portada (el "hero") debe decir qué es el negocio, para quién es y qué hacer a continuación. Una promesa concreta y una única llamada a la acción funcionan mejor que varios mensajes a la vez.
+La portada (el "hero") debe decir qué es el negocio, para quién es y qué hacer a continuación. Una promesa concreta y una única llamada a la acción funcionan mejor que varios mensajes a la vez.
 
-*Fuente: [Website Conversion Optimization: Best Practices and Strategies](https://feeds.grossconsultinginc.com/blog/website-conversion-optimization) y [The Best Website Layouts for Service Businesses in 2026](https://www.wildcore.studio/blog/service-business-layouts).*
 
 **Cómo lo aplicamos:** la portada dice "Tu web no solo debe verse bien: debe traerte clientes", con un único botón: "Pedir propuesta".
 
 ## 2.2 Precio orientativo visible
 
-Un patrón recurrente en webs de servicios es dar al menos un rango de precio o un presupuesto mínimo, en lugar de dejar todo tras un "pide presupuesto". Las fuentes recomiendan tablas de tres niveles para comparar.
+Un patrón recurrente en webs de servicios es dar al menos un rango de precio o un presupuesto mínimo, en lugar de dejar todo tras un "pide presupuesto". Las tablas de tres niveles son las más fáciles de comparar.
 
-*Fuente: [Pricing Page Best Practices to Convert More Customers](https://gleam.io/blog/startup-pricing/) y [How to Design a High-Converting Pricing Page on Webflow](https://www.pravinkumar.co/blog/high-converting-pricing-page-webflow-design-2026).*
 
 **Cómo lo aplicamos:** tres paquetes con precio visible (Starter 499 €, Business 1.490 €, Enterprise desde 2.999 €) y lo que incluye cada uno.
 
 ## 2.3 Pruebas sociales junto a la llamada a la acción
 
-Las guías coinciden en que las pruebas sociales funcionan mejor cuando están cerca del botón de contacto o del formulario, y que pocas pruebas concretas (con nombre y ubicación) pesan más que un caso largo y lejano.
+Las pruebas sociales funcionan mejor cuando están cerca del botón de contacto o del formulario, y que pocas pruebas concretas (con nombre y ubicación) pesan más que un caso largo y lejano.
 
-*Fuente: [High-Converting Website Layout Example for Service Businesses](https://www.mobilegiant.net/high-converting-website-layout-example/) y [Service business websites: 5 sections that drive 80% of inquiries](https://vezmo.com/blogs/service-business-websites-5-sections-that-drive-80-of-inquiries).*
 
 **Cómo lo aplicamos:** todavía no tenemos casos publicados con datos reales. Los añadiremos cuando los tengamos, con permiso de los clientes y sin inventar cifras. Hasta entonces, reforzamos la confianza con el proceso claro y las revisiones incluidas.
 
@@ -53,7 +50,7 @@ Explicar cómo se trabaja reduce la incertidumbre de quien contrata. Un proceso 
 
 ## 2.5 Formulario corto y respuesta prometida
 
-Los formularios con pocos campos y una promesa de respuesta concreta suelen convertir más que los largos. Las fuentes insisten en que el formulario debe estar al alcance del usuario sin tener que buscarlo.
+Los formularios con pocos campos y una promesa de respuesta concreta suelen convertir más que los largos. El formulario debe estar al alcance del usuario sin tener que buscarlo.
 
 **Cómo lo aplicamos:** formulario con nombre, correo, teléfono y mensaje, y la promesa de propuesta cerrada en menos de 24 horas laborables.
 
@@ -119,11 +116,7 @@ El precio se cierra en la propuesta, antes de empezar. Cualquier cambio de alcan
 <w:p><w:r><w:br w:type="page"/></w:r></w:p>
 ```
 
-# 7. Nota sobre las fuentes
-
-Las recomendaciones de este dossier proceden de guías publicadas en 2025 y 2026 sobre webs de negocios de servicios. Muchas de esas fuentes son blogs de empresas del sector, y algunas cifras que circulan (porcentajes de mejora en conversión) no las hemos podido verificar en los estudios originales. Por eso no las incluimos aquí.
-
-# 8. Hablemos
+# 7. Hablemos
 
 Cuéntanos tu proyecto y te enviamos una propuesta cerrada en menos de 24 horas laborables.
 
