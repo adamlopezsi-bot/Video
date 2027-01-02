@@ -2,114 +2,112 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<title>Air Web Management · Dossier comercial</title>
+<title>Air Web Management · Dossier de servicios</title>
 <style>
   @page { size: A4; margin: 0; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: "Helvetica Neue", Arial, sans-serif; color: #121212; background: #fff; }
-  .page { width: 210mm; height: 297mm; position: relative; overflow: hidden; page-break-after: always; padding: 22mm 20mm; }
+  html, body { background: #fff; }
+  body { font-family: "Helvetica Neue", Arial, sans-serif; color: #0b1f3a; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { width: 210mm; height: 297mm; position: relative; overflow: hidden; page-break-after: always; padding: 24mm 22mm; }
   .page:last-child { page-break-after: auto; }
-  h1 { font-size: 40pt; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em; }
-  h2 { font-size: 26pt; line-height: 1.15; font-weight: 800; margin-bottom: 8mm; }
-  h3 { font-size: 13pt; font-weight: 700; margin-bottom: 2mm; }
-  p { font-size: 11pt; line-height: 1.55; color: #3a3a3a; }
-  .kicker { font-size: 9pt; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 700; margin-bottom: 5mm; }
 
-  /* Portada */
-  .cover { background: linear-gradient(135deg, #0b1f3a 0%, #13315c 55%, #1f5f99 100%); color: #fff; }
-  .cover p { color: #d6e4f5; }
-  .cover .logo { width: 62mm; border-radius: 4mm; margin-bottom: 14mm; }
-  .cover h1 { color: #fff; max-width: 150mm; }
-  .cover .sub { font-size: 15pt; color: #cfe0f2; margin-top: 8mm; max-width: 140mm; line-height: 1.4; }
-  .cover .foot { position: absolute; left: 20mm; bottom: 18mm; font-size: 9pt; color: #9fc0e3; letter-spacing: 0.08em; }
+  /* Fondos a sangre */
+  .dark { background: radial-gradient(120% 80% at 100% 0%, #1f5f99 0%, #13315c 45%, #0b1f3a 100%); color: #fff; }
+  .light { background: #f4f7fb; }
+  .white { background: #fff; }
 
-  /* Fondo claro con acento */
-  .soft { background: linear-gradient(180deg, #f3f7fc 0%, #ffffff 100%); }
-  .accent { color: #1f5f99; }
+  .eyebrow { font-size: 8.5pt; letter-spacing: .22em; text-transform: uppercase; font-weight: 700; color: #1f5f99; }
+  .dark .eyebrow { color: #8fc1ef; }
 
-  /* Cards */
-  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6mm; margin-top: 14mm; }
-  .card { background: #fff; border: 0.3mm solid #d9e4f1; border-radius: 3mm; padding: 8mm 6mm 7mm; }
-  .card .num { font-size: 20pt; font-weight: 800; color: #1f5f99; margin-bottom: 3mm; }
-  .card h3 { margin-bottom: 3mm; }
+  h1 { font-size: 46pt; line-height: 1.02; font-weight: 800; letter-spacing: -.025em; }
+  h2 { font-size: 28pt; line-height: 1.12; font-weight: 800; letter-spacing: -.02em; margin-top: 6mm; max-width: 160mm; }
+  h3 { font-size: 13pt; font-weight: 700; margin-bottom: 2.5mm; }
+  p  { font-size: 11pt; line-height: 1.6; color: #3d4b5f; }
+  .dark p { color: #cfe0f2; }
+  .lead { font-size: 13pt; line-height: 1.55; max-width: 150mm; margin-top: 8mm; }
 
-  /* Paquetes */
-  .plans { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6mm; margin-top: 14mm; }
-  .plan { border-radius: 3mm; padding: 7mm 6mm; background: #fff; border: 0.3mm solid #d9e4f1; display: flex; flex-direction: column; }
-  .plan.featured { background: #0b1f3a; color: #fff; border: none; }
-  .plan.featured p, .plan.featured li { color: #cfe0f2; }
-  .plan .tag { font-size: 8pt; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; color: #1f5f99; margin-bottom: 3mm; }
-  .plan.featured .tag { color: #8fc1ef; }
-  .plan .price { font-size: 26pt; font-weight: 800; margin: 2mm 0 4mm; }
-  .plan ul { list-style: none; margin-top: 3mm; }
-  .plan li { font-size: 10pt; line-height: 1.5; color: #3a3a3a; padding: 1.4mm 0 1.4mm 5mm; position: relative; }
-  .plan li::before { content: "✓"; position: absolute; left: 0; color: #1f5f99; font-weight: 700; }
-  .plan.featured li::before { color: #8fc1ef; }
-  .plan .note { margin-top: auto; font-size: 9pt; color: #6a6a6a; padding-top: 4mm; }
-  .plan.featured .note { color: #9fc0e3; }
+  /* 1. Portada */
+  .cover .logo { width: 58mm; height: auto; border-radius: 3mm; }
+  .cover .slogan { position: absolute; left: 22mm; top: 118mm; font-size: 50pt; line-height: 1.0; font-weight: 800; letter-spacing: -.03em; color: #fff; }
+  .cover .slogan span { color: #8fc1ef; }
+  .cover .sub { position: absolute; left: 22mm; top: 200mm; font-size: 13pt; line-height: 1.55; color: #cfe0f2; max-width: 130mm; }
+  .cover .foot { position: absolute; left: 22mm; bottom: 20mm; font-size: 8.5pt; letter-spacing: .18em; text-transform: uppercase; color: #8fc1ef; }
+  .cover .arc { position: absolute; right: -40mm; bottom: -40mm; width: 150mm; height: 150mm; border-radius: 50%; border: 0.4mm solid rgba(143,193,239,.25); }
+  .cover .arc.two { right: -20mm; bottom: -20mm; width: 110mm; height: 110mm; border-color: rgba(143,193,239,.18); }
 
-  /* Proceso */
-  .steps { margin-top: 14mm; }
-  .step { display: flex; gap: 6mm; align-items: flex-start; padding: 5mm 0; border-bottom: 0.3mm solid #e3eaf3; }
-  .step:last-child { border-bottom: none; }
-  .step .n { flex: 0 0 14mm; height: 14mm; border-radius: 50%; background: #1f5f99; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14pt; }
+  /* 2. Qué hacemos: tres líneas, sin cajas */
+  .pillars { margin-top: 16mm; }
+  .pillar { display: grid; grid-template-columns: 26mm 1fr; gap: 6mm; padding: 7mm 0; border-top: 0.35mm solid #cfdbea; }
+  .pillar:last-child { border-bottom: 0.35mm solid #cfdbea; }
+  .pillar .n { font-size: 11pt; font-weight: 800; color: #1f5f99; letter-spacing: .08em; padding-top: 1mm; }
+  .pillar h3 { font-size: 16pt; margin-bottom: 2mm; }
 
-  /* Cierre */
-  .closing { background: linear-gradient(135deg, #0b1f3a 0%, #1f5f99 100%); color: #fff; }
-  .closing h2 { color: #fff; font-size: 34pt; max-width: 150mm; }
-  .closing p { color: #d6e4f5; font-size: 13pt; max-width: 150mm; margin-top: 4mm; }
-  .cta { display: inline-block; margin-top: 10mm; background: #fff; color: #0b1f3a; font-weight: 800; padding: 4mm 8mm; border-radius: 3mm; font-size: 12pt; }
-  .contact { position: absolute; left: 20mm; bottom: 18mm; font-size: 10pt; color: #cfe0f2; }
+  /* 3. Paquetes: columnas con regla superior, una destacada */
+  .plans { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0; margin-top: 18mm; }
+  .plan { padding: 0 7mm; border-left: 0.35mm solid #cfdbea; display: flex; flex-direction: column; }
+  .plan:first-child { border-left: none; padding-left: 0; }
+  .plan:last-child { padding-right: 0; }
+  .plan .tag { font-size: 8.5pt; letter-spacing: .18em; text-transform: uppercase; font-weight: 700; color: #1f5f99; }
+  .plan .price { font-size: 25pt; font-weight: 800; letter-spacing: -.02em; margin: 3mm 0 1mm; }
+  .plan .for { font-size: 10pt; color: #3d4b5f; min-height: 16mm; line-height: 1.5; }
+  .plan ul { list-style: none; margin-top: 5mm; border-top: 0.35mm solid #cfdbea; padding-top: 4mm; }
+  .plan li { font-size: 10pt; line-height: 1.5; color: #0b1f3a; padding: 1.6mm 0 1.6mm 5mm; position: relative; }
+  .plan li::before { content: ""; position: absolute; left: 0; top: 3.3mm; width: 2mm; height: 2mm; border-radius: 50%; background: #1f5f99; }
+  .plan .note { margin-top: auto; font-size: 8.5pt; color: #5a6b80; padding-top: 5mm; line-height: 1.5; }
+  .plan.featured .price { color: #1f5f99; }
+  .plan .price { white-space: nowrap; font-size: 22pt; min-height: 12mm; }
+  .plan .tag.rec { color: #1f5f99; }
+  .fine { position: absolute; left: 22mm; bottom: 22mm; right: 22mm; font-size: 9pt; color: #5a6b80; border-top: 0.35mm solid #cfdbea; padding-top: 4mm; }
+
+  /* 4. Proceso: línea de tiempo */
+  .timeline { margin-top: 20mm; position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6mm; }
+  .timeline::before { content: ""; position: absolute; left: 0; right: 0; top: 7mm; height: 0.5mm; background: rgba(143,193,239,.45); }
+  .step .dot { width: 14mm; height: 14mm; border-radius: 50%; background: #fff; color: #0b1f3a; font-weight: 800; font-size: 13pt; display: flex; align-items: center; justify-content: center; position: relative; z-index: 1; }
+  .step h3 { margin-top: 8mm; font-size: 14pt; color: #fff; }
+  .step p { font-size: 9.5pt; line-height: 1.55; }
+
+  .middle { display: flex; flex-direction: column; justify-content: center; }
+  /* 5. Cierre */
+  .closing h2 { font-size: 40pt; line-height: 1.04; max-width: 160mm; }
+  .closing .cta { display: inline-block; margin-top: 14mm; background: #fff; color: #0b1f3a; font-weight: 800; padding: 5mm 9mm; border-radius: 2mm; font-size: 13pt; }
+  .closing .mail { margin-top: 6mm; font-size: 12pt; color: #cfe0f2; }
+  .closing .foot { position: absolute; left: 22mm; bottom: 20mm; font-size: 8.5pt; letter-spacing: .18em; text-transform: uppercase; color: #8fc1ef; }
 </style>
 </head>
 <body>
 
 <!-- 1. PORTADA -->
-<section class="page cover">
+<section class="page dark cover">
+  <div class="arc"></div><div class="arc two"></div>
   <img class="logo" src="email-logo.jpg" alt="Air Web Management">
-  <div class="kicker" style="color:#8fc1ef">Dossier comercial</div>
-  <h1>Tu empresa, online.<br>Tus procesos, automatizados.</h1>
-  <p class="sub">Creamos webs corporativas para sociedades de cualquier tipo, autónomos y empresas que quieren crecer: presencia seria, captación de clientes y ventas organizadas.</p>
-  <div class="foot">AIR WEB MANAGEMENT · adalycorporations@gmail.com</div>
+  <div class="slogan">Tu web, <span>trabajando</span><br>para tu negocio.</div>
+  <div class="sub">Webs profesionales con precio cerrado para empresas, sociedades y autónomos.</div>
+  <div class="foot">Dossier de servicios · Air Web Management</div>
 </section>
 
-<!-- 2. PROPUESTA DE VALOR -->
-<section class="page soft">
-  <div class="kicker accent">Por qué Air Web Management</div>
-  <h2>Una web que representa a tu empresa a la altura de tus clientes</h2>
-  <p>Tu web es la primera impresión de tu negocio. Debe transmitir solidez, explicar con claridad lo que haces y facilitar que un cliente o un socio te contacte sin fricción. Nosotros la diseñamos y la construimos para que cumpla esa función desde el primer día.</p>
-  <div class="grid3">
-    <div class="card"><div class="num">01</div><h3>Imagen corporativa</h3><p>Diseño sobrio y profesional, adaptado a tu sector y a tu marca, en todos los dispositivos.</p></div>
-    <div class="card"><div class="num">02</div><h3>Captación de clientes</h3><p>Mensaje claro, llamadas a la acción visibles y formularios que llegan donde los necesitas.</p></div>
-    <div class="card"><div class="num">03</div><h3>Procesos automatizados</h3><p>Conectamos tu web con tus herramientas de contacto y seguimiento para que menos tareas dependan de ti.</p></div>
+<!-- 2. QUÉ HACEMOS -->
+<section class="page white middle">
+  <div class="eyebrow">Qué hacemos</div>
+  <h2>Una web que representa a tu empresa y te trae contactos.</h2>
+  <p class="lead">Diseñamos y construimos la web de tu negocio para que transmita seriedad, explique con claridad lo que haces y facilite el contacto sin fricción.</p>
+  <div class="pillars">
+    <div class="pillar"><div class="n">01</div><div><h3>Imagen profesional</h3><p>Diseño sobrio, adaptado a tu sector y a tu marca, en todos los dispositivos.</p></div></div>
+    <div class="pillar"><div class="n">02</div><div><h3>Captación de clientes</h3><p>Un mensaje claro, llamadas a la acción visibles y formularios donde los necesitas.</p></div></div>
+    <div class="pillar"><div class="n">03</div><div><h3>Procesos conectados</h3><p>Unimos tu web con tus herramientas de contacto y seguimiento, para que menos tareas dependan de ti.</p></div></div>
   </div>
-  <p style="margin-top:10mm">Desde autónomos que necesitan estar online con una imagen profesional, hasta sociedades anónimas y grupos que quieren presentar su estructura, sus servicios y su expansión en un único espacio.</p>
+  <p style="margin-top:12mm">Trabajamos con autónomos, pymes, sociedades limitadas, sociedades anónimas y grupos en expansión. Cada proyecto empieza por tu negocio: qué vendes, a quién y qué quieres que haga el visitante.</p>
 </section>
 
-<!-- 3. A QUIÉN AYUDAMOS -->
-<section class="page">
-  <div class="kicker accent">Para quién trabajamos</div>
-  <h2>Todo tipo de sociedades, y quien empieza por su cuenta</h2>
-  <div class="grid3" style="grid-template-columns:1fr 1fr; gap: 8mm;">
-    <div class="card"><h3>Autónomos y profesionales</h3><p>Una web propia que te presente, muestre tus servicios y te haga fácil el contacto.</p></div>
-    <div class="card"><h3>Pymes y sociedades limitadas</h3><p>Una web corporativa con servicios, equipo, proceso de trabajo y formulario de contacto.</p></div>
-    <div class="card"><h3>Sociedades anónimas y grupos</h3><p>Presencia institucional completa, con secciones por área de negocio y páginas por país o mercado.</p></div>
-    <div class="card"><h3>Empresas en expansión</h3><p>Una estructura preparada para crecer: nuevas secciones, idiomas y mercados sin rehacer la web.</p></div>
-  </div>
-  <p style="margin-top:10mm">Cada proyecto se diseña a partir de tu negocio: lo que vendes, a quién, y qué quieres que haga el visitante.</p>
-</section>
-
-<!-- 4. PAQUETES -->
-<section class="page soft">
-  <div class="kicker accent">Nuestros paquetes</div>
-  <h2>Precio cerrado antes de empezar</h2>
-  <p>Sabes qué incluye tu paquete y cuánto cuesta antes de firmar. Cualquier cambio de alcance se acuerda por escrito.</p>
+<!-- 3. PAQUETES -->
+<section class="page light">
+  <div class="eyebrow">Nuestros paquetes</div>
+  <h2>Precio cerrado antes de empezar.</h2>
+  <p class="lead">Sabes qué incluye tu paquete y cuánto cuesta antes de firmar. Cualquier cambio de alcance se acuerda por escrito.</p>
   <div class="plans">
     <div class="plan">
       <div class="tag">Starter</div>
-      <h3>Presencia profesional</h3>
       <div class="price">499 €</div>
-      <p>Para autónomos y negocios que necesitan estar online con una imagen seria.</p>
+      <div class="for">Para autónomos y negocios que necesitan estar online con una imagen seria.</div>
       <ul>
         <li>Hasta 5 páginas</li>
         <li>Plantilla adaptada a tu marca</li>
@@ -119,10 +117,9 @@
       <div class="note">Cambios posteriores, presupuestados aparte.</div>
     </div>
     <div class="plan featured">
-      <div class="tag">Business</div>
-      <h3>Web para captar clientes</h3>
+      <div class="tag rec">Business · Recomendado</div>
       <div class="price">1.490 €</div>
-      <p>Para pymes que quieren una web propia pensada para vender.</p>
+      <div class="for">Para pymes que quieren una web propia pensada para captar clientes.</div>
       <ul>
         <li>Hasta 12 páginas</li>
         <li>Diseño a medida</li>
@@ -130,43 +127,45 @@
         <li>Tres meses de mantenimiento</li>
         <li>Dos rondas de revisiones</li>
       </ul>
-      <div class="note">Lo más solicitado por sociedades que empiezan a crecer.</div>
+      <div class="note">Precio cerrado antes de empezar.</div>
     </div>
     <div class="plan">
       <div class="tag">Enterprise</div>
-      <h3>Alcance completo</h3>
       <div class="price">desde 2.999 €</div>
-      <p>Para empresas con necesidades específicas y estructura de grupo.</p>
+      <div class="for">Para empresas con necesidades específicas y estructura de grupo.</div>
       <ul>
         <li>Alcance completo a medida</li>
         <li>Integraciones con tus herramientas</li>
-        <li>Automatización de procesos de contacto y ventas</li>
+        <li>Automatización de contacto y ventas</li>
         <li>Mantenimiento anual</li>
       </ul>
       <div class="note">Presupuesto cerrado tras el briefing.</div>
     </div>
   </div>
+  <div class="fine">Precios sin IVA. Cualquier cambio de alcance se presupuesta aparte y se acuerda por escrito.</div>
 </section>
 
-<!-- 5. PROCESO -->
-<section class="page">
-  <div class="kicker accent">Cómo trabajamos</div>
-  <h2>Cuatro pasos, con tu aprobación en cada uno</h2>
-  <div class="steps">
-    <div class="step"><div class="n">1</div><div><h3>Briefing</h3><p>Entendemos tu negocio, tu público y lo que quieres conseguir con la web.</p></div></div>
-    <div class="step"><div class="n">2</div><div><h3>Diseño</h3><p>Te enseñamos la propuesta visual antes de programar nada.</p></div></div>
-    <div class="step"><div class="n">3</div><div><h3>Desarrollo</h3><p>Construimos, probamos y optimizamos en todos los dispositivos, con revisiones intermedias.</p></div></div>
-    <div class="step"><div class="n">4</div><div><h3>Lanzamiento</h3><p>Publicamos, configuramos el dominio y te formamos para que puedas editar tu web.</p></div></div>
+<!-- 4. PROCESO -->
+<section class="page dark middle">
+  <div class="eyebrow">Cómo trabajamos</div>
+  <h2 style="color:#fff">Cuatro pasos, con tu aprobación en cada uno.</h2>
+  <div class="timeline">
+    <div class="step"><div class="dot">1</div><h3>Briefing</h3><p>Entendemos tu negocio, tu público y lo que quieres conseguir con la web.</p></div>
+    <div class="step"><div class="dot">2</div><h3>Diseño</h3><p>Te enseñamos la propuesta visual antes de programar nada.</p></div>
+    <div class="step"><div class="dot">3</div><h3>Desarrollo</h3><p>Construimos, probamos y optimizamos en todos los dispositivos, con revisiones intermedias.</p></div>
+    <div class="step"><div class="dot">4</div><h3>Lanzamiento</h3><p>Publicamos, configuramos el dominio y te formamos para que puedas editar tu web.</p></div>
   </div>
 </section>
 
-<!-- 6. CIERRE -->
-<section class="page closing">
-  <div class="kicker" style="color:#8fc1ef">Hablemos</div>
-  <h2>Cuéntanos tu proyecto. Te enviamos una propuesta cerrada en menos de 24 horas laborables.</h2>
-  <p>Sin compromiso. Solo necesitamos saber qué haces, para quién y qué quieres conseguir.</p>
-  <span class="cta">Pedir propuesta · adalycorporations@gmail.com</span>
-  <div class="contact">Air Web Management · Web corporativa para empresas y autónomos</div>
+<!-- 5. CIERRE -->
+<section class="page dark closing">
+  <div class="arc"></div><div class="arc two"></div>
+  <div class="eyebrow">Hablemos</div>
+  <h2 style="color:#fff">Cuéntanos tu proyecto. Te enviamos una propuesta cerrada en menos de 24 horas laborables.</h2>
+  <p class="lead">Sin compromiso. Solo necesitamos saber qué haces, para quién y qué quieres conseguir.</p>
+  <span class="cta">Pedir propuesta</span>
+  <div class="mail">adalycorporations@gmail.com</div>
+  <div class="foot">Air Web Management · Tu web, trabajando para tu negocio</div>
 </section>
 
 </body>

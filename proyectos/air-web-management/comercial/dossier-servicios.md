@@ -1,104 +1,47 @@
 ---
 title: "Air Web Management"
-subtitle: "Dossier de servicios y estudio de conversión web"
+subtitle: "Tu web, trabajando para tu negocio."
 ---
 
-# 1. Presentación
+# Quiénes somos
 
-Air Web Management crea webs profesionales para pymes y autónomos que necesitan una presencia digital seria, rápida y fácil de gestionar. Este dossier explica qué servicios ofrecemos, cómo trabajamos y por qué hemos diseñado nuestra propia web siguiendo los patrones que más se repiten en las webs de servicios que convierten visitas en contactos.
+Air Web Management crea webs profesionales para pymes, sociedades y autónomos que quieren una presencia digital seria, clara y fácil de gestionar.
 
-Tres ideas resumen nuestra propuesta:
+Nuestra propuesta se resume en tres compromisos:
 
-1. **Claridad antes que decoración.** Un visitante debe entender en segundos qué hacemos, para quién y qué debe hacer a continuación.
-2. **Precio cerrado antes de empezar.** Quien contrata sabe qué incluye su paquete y cuánto cuesta.
-3. **Tú apruebas cada paso.** Briefing, propuesta de diseño, desarrollo y lanzamiento, con dos rondas de revisiones incluidas.
+- **Claridad.** Un visitante entiende en segundos qué haces, para quién y qué debe hacer a continuación.
+- **Precio cerrado.** Sabes qué incluye tu paquete y cuánto cuesta antes de firmar.
+- **Tú apruebas cada paso.** Desde el briefing hasta el lanzamiento, con revisiones incluidas.
 
-```{=openxml}
-<w:p><w:r><w:br w:type="page"/></w:r></w:p>
-```
+# Para quién trabajamos
 
-# 2. Qué hacen las webs de servicios que venden
+- **Autónomos y profesionales** que necesitan una web propia para presentar sus servicios y facilitar el contacto.
+- **Pymes y sociedades limitadas** que quieren una web corporativa con servicios, proceso de trabajo y formulario de contacto.
+- **Sociedades anónimas y grupos** que necesitan una presencia institucional completa, con secciones por área de negocio.
+- **Empresas en expansión** que quieren una estructura preparada para crecer en secciones, idiomas y mercados.
 
-Estos son los patrones que más se repiten en las webs de negocios de servicios que funcionan:
+# Nuestros paquetes
 
-## 2.1 Una promesa clara en la portada
+| | **Starter** | **Business** | **Enterprise** |
+|---|---|---|---|
+| **Precio (sin IVA)** | **499 €** | **1.490 €** | **desde 2.999 €** |
+| **Para quién** | Autónomos y negocios que necesitan estar online con una imagen seria | Pymes que quieren una web propia pensada para captar clientes | Empresas con necesidades específicas y estructura de grupo |
+| **Páginas** | Hasta 5 | Hasta 12 | A medida |
+| **Diseño** | Plantilla adaptada a tu marca | Diseño a medida | Diseño completo y sistema de marca |
+| **Contacto** | Formulario | Formulario conectado a un CRM | Integraciones a medida |
+| **Mantenimiento** | Cambios presupuestados aparte | Tres meses incluidos | Mantenimiento anual |
+| **Revisiones** | Dos rondas | Dos rondas | Según alcance |
 
-La portada (el "hero") debe decir qué es el negocio, para quién es y qué hacer a continuación. Una promesa concreta y una única llamada a la acción funcionan mejor que varios mensajes a la vez.
+Todos los precios son sin IVA. Cualquier cambio de alcance se presupuesta aparte y se acuerda por escrito. En Enterprise, el presupuesto se cierra tras una llamada de briefing.
 
+# Cómo trabajamos
 
-**Cómo lo aplicamos:** la portada dice "Tu web no solo debe verse bien: debe traerte clientes", con un único botón: "Pedir propuesta".
-
-## 2.2 Precio orientativo visible
-
-Un patrón recurrente en webs de servicios es dar al menos un rango de precio o un presupuesto mínimo, en lugar de dejar todo tras un "pide presupuesto". Las tablas de tres niveles son las más fáciles de comparar.
-
-
-**Cómo lo aplicamos:** tres paquetes con precio visible (Starter 499 €, Business 1.490 €, Enterprise desde 2.999 €) y lo que incluye cada uno.
-
-## 2.3 Pruebas sociales junto a la llamada a la acción
-
-Las pruebas sociales funcionan mejor cuando están cerca del botón de contacto o del formulario, y que pocas pruebas concretas (con nombre y ubicación) pesan más que un caso largo y lejano.
-
-
-**Cómo lo aplicamos:** todavía no tenemos casos publicados con datos reales. Los añadiremos cuando los tengamos, con permiso de los clientes y sin inventar cifras. Hasta entonces, reforzamos la confianza con el proceso claro y las revisiones incluidas.
-
-## 2.4 Un proceso explicado paso a paso
-
-Explicar cómo se trabaja reduce la incertidumbre de quien contrata. Un proceso de cuatro pasos, con qué hace el cliente en cada uno, es un formato habitual en las webs de servicios bien resueltas.
-
-**Cómo lo aplicamos:** Briefing, Diseño, Desarrollo y Lanzamiento, con la aprobación del cliente en cada fase.
-
-## 2.5 Formulario corto y respuesta prometida
-
-Los formularios con pocos campos y una promesa de respuesta concreta suelen convertir más que los largos. El formulario debe estar al alcance del usuario sin tener que buscarlo.
-
-**Cómo lo aplicamos:** formulario con nombre, correo, teléfono y mensaje, y la promesa de propuesta cerrada en menos de 24 horas laborables.
-
-```{=openxml}
-<w:p><w:r><w:br w:type="page"/></w:r></w:p>
-```
-
-# 3. Estructura de una web que vende
-
-Este es el orden que proponemos para cualquier web de servicios, y el que aplicamos en la nuestra:
-
-| Orden | Sección | Qué debe conseguir |
-|---|---|---|
-| 1 | Portada | Que se entienda qué hacemos y para quién |
-| 2 | Servicios | Que el visitante vea qué puede contratar |
-| 3 | Precios | Que compare y se haga una idea del presupuesto |
-| 4 | Pide tu propuesta | Que contacte con poca fricción |
-| 5 | Cómo trabajamos | Que sepa qué pasos sigue y que tiene control |
-| 6 | Formulario | Que deje sus datos |
-| 7 | Quiénes somos | Que confíe en quien está detrás |
-
-# 4. Nuestros paquetes
-
-## Starter · 499 €
-Para autónomos y negocios que necesitan estar online con una imagen profesional. Incluye hasta 5 páginas, una plantilla adaptada a tu marca y formulario de contacto.
-
-## Business · 1.490 €
-Para pymes que quieren una web propia pensada para captar clientes. Incluye hasta 12 páginas, diseño a medida y tres meses de mantenimiento.
-
-## Enterprise · desde 2.999 €
-Para empresas con necesidades específicas. Incluye alcance completo, integraciones a medida y mantenimiento anual.
-
-Todos los paquetes incluyen dos rondas de revisiones.
-
-```{=openxml}
-<w:p><w:r><w:br w:type="page"/></w:r></w:p>
-```
-
-# 5. Cómo trabajamos
-
-1. **Briefing.** Entendemos tu negocio, tu público y tus objetivos. Es la base de todo lo que viene después.
-2. **Diseño.** Te enseñamos la propuesta visual antes de programar nada, para que apruebes el enfoque.
+1. **Briefing.** Entendemos tu negocio, tu público y lo que quieres conseguir con la web.
+2. **Diseño.** Te enseñamos la propuesta visual antes de programar nada.
 3. **Desarrollo.** Construimos, probamos y optimizamos en todos los dispositivos, con revisiones intermedias.
 4. **Lanzamiento.** Publicamos, configuramos el dominio y te formamos para que puedas editar tu web.
 
-Tú apruebas cada paso y sabes desde el principio qué incluye tu paquete y cuánto cuesta.
-
-# 6. Preguntas frecuentes
+# Preguntas frecuentes
 
 **¿Cuánto tarda una web?**
 Depende del paquete y de la rapidez con la que nos des los materiales. Lo concretamos en la propuesta.
@@ -107,16 +50,12 @@ Depende del paquete y de la rapidez con la que nos des los materiales. Lo concre
 Sí. Te formamos para que puedas cambiar textos, imágenes y productos sin conocimientos técnicos.
 
 **¿Qué pasa si quiero cambios después del lanzamiento?**
-Los paquetes Business y Enterprise incluyen mantenimiento. Para Starter, los cambios posteriores se presupuestan aparte.
+Business y Enterprise incluyen mantenimiento. En Starter, los cambios posteriores se presupuestan aparte.
 
 **¿Cómo sé que el precio no va a subir?**
 El precio se cierra en la propuesta, antes de empezar. Cualquier cambio de alcance se acuerda por escrito.
 
-```{=openxml}
-<w:p><w:r><w:br w:type="page"/></w:r></w:p>
-```
-
-# 7. Hablemos
+# Hablemos
 
 Cuéntanos tu proyecto y te enviamos una propuesta cerrada en menos de 24 horas laborables.
 
