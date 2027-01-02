@@ -1,6 +1,6 @@
 # Análisis de mercado: precios de salida B2B
 
-Precios propuestos (euros, IVA no incluido): **Starter 499 €**, **Business 999 €**, **Enterprise desde 2.999 €**.
+Precios propuestos (euros, IVA no incluido): **Starter 499 €**, **Business 1.490 €**, **Enterprise desde 2.999 €**.
 
 Fuentes consultadas en la búsqueda, todas comerciales y con cifras muy dispersas:
 - Consumoteca, [guía de precios orientativos](https://www.consumoteca.com/software/cuanto-cuesta-una-pagina-web-para-un-negocio-en-2027-precios-orientativos/)
@@ -28,12 +28,12 @@ Fuentes consultadas en la búsqueda, todas comerciales y con cifras muy dispersa
 | Paquete | Tu precio | Rango de mercado | Lectura |
 |---|---|---|---|
 | **Starter** (hasta 5 páginas) | 499 € | 500 – 2.000 € (web sencilla) | **Por debajo del rango.** Está en el límite inferior. Atrae, pero corre el riesgo de parecer una plantilla barata. |
-| **Business** (hasta 12 páginas) | 1.490 € (propuesta inicial 999 €) | 1.500 – 4.000 € (corporativa personalizada) | **Por debajo del rango.** Es el paquete con mayor desajuste. Con diseño a medida y tres meses de mantenimiento incluidos, el precio deja poco margen. |
+| **Business** (hasta 12 páginas) | 1.490 € | 1.500 – 4.000 € (corporativa personalizada) | **Por debajo del rango.** Es el paquete con mayor desajuste. Con diseño a medida y tres meses de mantenimiento incluidos, el precio deja poco margen. |
 | **Enterprise** (desde) | 2.999 € | 2.000 – 5.000 € (completa) o desde 5.000 € (a medida) | **Dentro del rango.** Competitivo para un proyecto con integraciones, aunque es el punto de entrada, no el precio final. |
 
 ## Conclusiones
 
-1. **Business está infravalorado.** Si el paquete incluye diseño a medida, 12 páginas, formularios con CRM y tres meses de mantenimiento, el mercado lo sitúa en 1.500-4.000 €. Un precio de 1.490-1.990 € sería más coherente, y 999 € invita a comparaciones con plantillas.
+1. **Business está en el límite inferior del rango.** Si el paquete incluye diseño a medida, 12 páginas, formularios con CRM y tres meses de mantenimiento, el mercado lo sitúa en 1.500-4.000 €. El precio de 1.490 € es coherente con la tienda, pero deja poco margen para subirlo o para añadir servicios.
 2. **Starter funciona como puerta de entrada,** pero conviene que su diferencial sea claro (plantilla adaptada, plazo corto), para no competir solo por precio.
 3. **Enterprise tiene sentido con "desde 2.999 €"**, porque los proyectos con integraciones se presupuestan por alcance.
 4. **Las cifras de mercado no son fiables como media.** No hay encuestas independientes; las fuentes son comerciales, y algunas tienen fechas posteriores a la búsqueda. Trátalas como orientativas.
@@ -41,5 +41,5 @@ Fuentes consultadas en la búsqueda, todas comerciales y con cifras muy dispersa
 
 ## Próximos pasos sugeridos
 - Pedir al menos tres presupuestos reales a agencias de tu zona para contrastar el rango de Business.
-- Decidir si Business sube antes de publicar la landing.
+- Revisar si Business debe subir a 1.690-1.990 € cuando haya reseñas y al menos tres proyectos entregados.
 - Medir conversión de las dos primeras semanas antes de cambiar precios.
