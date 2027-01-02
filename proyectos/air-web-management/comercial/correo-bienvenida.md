@@ -19,7 +19,7 @@ Estos son nuestros paquetes:
 
 Si quieres saber cuál encaja con tu negocio, responde a este correo con una frase sobre lo que haces y te enviamos una propuesta cerrada en menos de 24 horas laborables.
 
-[Pedir propuesta]({{enlace_contacto}})
+[Pedir propuesta](https://jpvznv-ar.myshopify.com/pages/contact)
 
 Un saludo,
 El equipo de Air Web Management
